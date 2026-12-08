@@ -5,538 +5,431 @@
 "lines": [
 {
 "start": null,
-"en": "Good evening. I don't have a reservation.",
-"zh": "晚安。我沒有預訂。"
+"en": "Good evening. I don't have a reservation."
 },
 {
 "start": null,
-"en": "Do you have any rooms available for tonight?",
-"zh": "今晚還有空房嗎？"
+"en": "Do you have any rooms available for tonight?"
 },
 {
 "start": null,
-"en": "Sure! How many people is it for?",
-"zh": "當然！請問幾位？"
+"en": "Sure! How many people is it for?"
 },
 {
 "start": null,
-"en": "Just for two people.",
-"zh": "只有兩個人。"
+"en": "Just for two people."
 },
 {
 "start": null,
-"en": "Let me check... Yes, we have rooms available.",
-"zh": "我查一下……有的，我們還有空房。"
+"en": "Let me check... Yes, we have rooms available."
 },
 {
 "start": null,
-"en": "Would you like one bed or two?",
-"zh": "您想要一張床還是兩張床？"
+"en": "Would you like one bed or two?"
 },
 {
 "start": null,
-"en": "One bed, please.",
-"zh": "一張床，謝謝。"
+"en": "One bed, please."
 },
 {
 "start": null,
-"en": "Okay. The Standard Queen is $150, and the Deluxe King is $200.",
-"zh": "好的。標準大床房是 150 美元，豪華特大床房是 200 美元。"
+"en": "Okay. The Standard Queen is $150, and the Deluxe King is $200."
 },
 {
 "start": null,
-"en": "Does that price include breakfast?",
-"zh": "這個價格有含早餐嗎？"
+"en": "Does that price include breakfast?"
 },
 {
 "start": null,
-"en": "Yes, it includes a full buffet breakfast.",
-"zh": "有的，含豐盛的自助早餐。"
+"en": "Yes, it includes a full buffet breakfast."
 },
 {
 "start": null,
-"en": "Okay, I'll take the Standard Queen.",
-"zh": "好，我要標準大床房。"
+"en": "Okay, I'll take the Standard Queen."
 },
 {
 "start": null,
-"en": "May I see your passport and a credit card for the deposit?",
-"zh": "可以看一下您的護照，還有押金用的信用卡嗎？"
+"en": "May I see your passport and a credit card for the deposit?"
 },
 {
 "start": null,
-"en": "Here you go. Is there free parking here?",
-"zh": "給你。這裡有免費停車嗎？"
+"en": "Here you go. Is there free parking here?"
 },
 {
 "start": null,
-"en": "Yes, the parking garage is behind the hotel.",
-"zh": "有的，停車場在飯店後面。"
+"en": "Yes, the parking garage is behind the hotel."
 },
 {
 "start": null,
-"en": "Great.",
-"zh": "太好了。"
+"en": "Great."
 },
 {
 "start": null,
-"en": "What time is check-out tomorrow?",
-"zh": "明天幾點退房？"
+"en": "What time is check-out tomorrow?"
 },
 {
 "start": null,
-"en": "Check-out is at 11:00 AM.",
-"zh": "退房時間是上午 11 點。"
+"en": "Check-out is at 11:00 AM."
 },
 {
 "start": null,
-"en": "Here is your key card, Room 305.",
-"zh": "這是您的房卡，305 號房。"
+"en": "Here is your key card, Room 305."
 },
 {
 "start": null,
-"en": "The elevator is right there.",
-"zh": "電梯就在那裡。"
+"en": "The elevator is right there."
 },
 {
 "start": null,
-"en": "Enjoy your stay!",
-"zh": "祝您住得愉快！"
+"en": "Enjoy your stay!"
 },
 {
 "start": null,
-"en": "Thank you.",
-"zh": "謝謝。"
+"en": "Thank you."
 },
 {
 "start": null,
-"en": "(Entering the room) Hmm... it's a bit small.",
-"zh": "（走進房間）嗯……有點小。"
+"en": "(Entering the room) Hmm... it's a bit small."
 },
 {
 "start": null,
-"en": "The window is tiny.",
-"zh": "窗戶好小。"
+"en": "The window is tiny."
 },
 {
 "start": null,
-"en": "(Sniffing) Wait, it smells like smoke in here.",
-"zh": "（聞了聞）等等，這裡有菸味。"
+"en": "(Sniffing) Wait, it smells like smoke in here."
 },
 {
 "start": null,
-"en": "And the air conditioner is making a loud noise.",
-"zh": "而且冷氣的聲音很大。"
+"en": "And the air conditioner is making a loud noise."
 },
 {
 "start": null,
-"en": "I should call the front desk.",
-"zh": "我應該打電話給櫃檯。"
+"en": "I should call the front desk."
 },
 {
 "start": null,
-"en": "(On the phone) Hello, this is Room 305.",
-"zh": "（講電話）你好，這裡是 305 號房。"
+"en": "(On the phone) Hello, this is Room 305."
 },
 {
 "start": null,
-"en": "Hello, how can I help you?",
-"zh": "您好，有什麼可以幫您的嗎？"
+"en": "Hello, how can I help you?"
 },
 {
 "start": null,
-"en": "My room has a strong smell of smoke.",
-"zh": "我的房間菸味很重。"
+"en": "My room has a strong smell of smoke."
 },
 {
 "start": null,
-"en": "Also, it is very noisy because of the street traffic.",
-"zh": "而且因為街上的車流，很吵。"
+"en": "Also, it is very noisy because of the street traffic."
 },
 {
 "start": null,
-"en": "I'm very sorry. We are a non-smoking hotel.",
-"zh": "非常抱歉。我們是禁菸飯店。"
+"en": "I'm very sorry. We are a non-smoking hotel."
 },
 {
 "start": null,
-"en": "Let me see if we have another room for you.",
-"zh": "我看看有沒有別的房間可以給您。"
+"en": "Let me see if we have another room for you."
 },
 {
 "start": null,
-"en": "Yes, we can change your room for you.",
-"zh": "可以，我們可以幫您換房間。"
+"en": "Yes, we can change your room for you."
 },
 {
 "start": null,
-"en": "Could you please come down to the desk?",
-"zh": "可以麻煩您下來櫃檯一趟嗎？"
+"en": "Could you please come down to the desk?"
 },
 {
 "start": null,
-"en": "Okay, I'll be right down.",
-"zh": "好，我馬上下去。"
+"en": "Okay, I'll be right down."
 },
 {
 "start": null,
-"en": "Can I move to a higher floor?",
-"zh": "我可以換到高一點的樓層嗎？"
+"en": "Can I move to a higher floor?"
 },
 {
 "start": null,
-"en": "We have a Deluxe Room on the 12th floor. It's very quiet.",
-"zh": "我們在 12 樓有一間豪華房，非常安靜。"
+"en": "We have a Deluxe Room on the 12th floor. It's very quiet."
 },
 {
 "start": null,
-"en": "Is it bigger than the standard room?",
-"zh": "它比標準房大嗎？"
+"en": "Is it bigger than the standard room?"
 },
 {
 "start": null,
-"en": "Yes, it has a king-size bed and a city view.",
-"zh": "是的，有一張特大雙人床和城市景觀。"
+"en": "Yes, it has a king-size bed and a city view."
 },
 {
 "start": null,
-"en": "How much extra is it?",
-"zh": "需要額外付多少錢？"
+"en": "How much extra is it?"
 },
 {
 "start": null,
-"en": "It's an extra $50 per night.",
-"zh": "每晚額外 50 美元。"
+"en": "It's an extra $50 per night."
 },
 {
 "start": null,
-"en": "Does it have a balcony?",
-"zh": "有陽台嗎？"
+"en": "Does it have a balcony?"
 },
 {
 "start": null,
-"en": "Yes, it has a private balcony.",
-"zh": "有的，有一個私人陽台。"
+"en": "Yes, it has a private balcony."
 },
 {
 "start": null,
-"en": "Okay, I'll pay for the upgrade.",
-"zh": "好，我要升級。"
+"en": "Okay, I'll pay for the upgrade."
 },
 {
 "start": null,
-"en": "Thank you for your patience.",
-"zh": "感謝您的耐心等候。"
+"en": "Thank you for your patience."
 },
 {
 "start": null,
-"en": "Here is your new key for Room 1205.",
-"zh": "這是您新的房卡，1205 號房。"
+"en": "Here is your new key for Room 1205."
 },
 {
 "start": null,
-"en": "Wow! This is much better.",
-"zh": "（進入新房間）哇！這好多了。"
+"en": "Wow! This is much better."
 },
 {
 "start": null,
-"en": "The view is beautiful. I can see the whole city.",
-"zh": "景色好美。我可以看到整個城市。"
+"en": "The view is beautiful. I can see the whole city."
 },
 {
 "start": null,
-"en": "Wow, the bed feels so soft and comfy!",
-"zh": "哇，床好軟好舒服！"
+"en": "Wow, the bed feels so soft and comfy!"
 },
 {
 "start": null,
-"en": "The bathroom is amazing!",
-"zh": "浴室超棒的！"
+"en": "The bathroom is amazing!"
 },
 {
 "start": null,
-"en": "It's so clean and bright.",
-"zh": "好乾淨又明亮。"
+"en": "It's so clean and bright."
 },
 {
 "start": null,
-"en": "There are plenty of towels and nice soap.",
-"zh": "有很多毛巾和好用的肥皂。"
+"en": "There are plenty of towels and nice soap."
 },
 {
 "start": null,
-"en": "I'm going to take a relaxing hot shower.",
-"zh": "我要去洗個舒服的熱水澡。"
+"en": "I'm going to take a relaxing hot shower."
 },
 {
 "start": null,
-"en": "(Picking up the phone) Hello, Room Service?",
-"zh": "（拿起電話）你好，客房服務嗎？"
+"en": "(Picking up the phone) Hello, Room Service?"
 },
 {
 "start": null,
-"en": "Yes, what would you like to order?",
-"zh": "是的，請問您想點什麼？"
+"en": "Yes, what would you like to order?"
 },
 {
 "start": null,
-"en": "Can I have a club sandwich and an orange juice?",
-"zh": "可以給我一個總匯三明治和一杯柳橙汁嗎？"
+"en": "Can I have a club sandwich and an orange juice?"
 },
 {
 "start": null,
-"en": "Of course. It will be there in 20 minutes.",
-"zh": "當然可以。20 分鐘後送到。"
+"en": "Of course. It will be there in 20 minutes."
 },
 {
 "start": null,
-"en": "Also, can I have an extra blanket?",
-"zh": "另外，可以再給我一條毯子嗎？"
+"en": "Also, can I have an extra blanket?"
 },
 {
 "start": null,
-"en": "Sure, I will send someone from housekeeping.",
-"zh": "當然，我會請房務人員送過去。"
+"en": "Sure, I will send someone from housekeeping."
 },
 {
 "start": null,
-"en": "Is there anything else?",
-"zh": "還有其他需要嗎？"
+"en": "Is there anything else?"
 },
 {
 "start": null,
-"en": "No, that's all for now. Thanks.",
-"zh": "沒有了，這樣就好，謝謝。"
+"en": "No, that's all for now. Thanks."
 },
 {
 "start": null,
-"en": "Wow... this view. I could stay out here all night.",
-"zh": "（在陽台）哇……這個景色。我可以在這裡待一整晚。"
+"en": "Wow... this view. I could stay out here all night."
 },
 {
 "start": null,
-"en": "The city looks so different from up here. So peaceful.",
-"zh": "從這裡看整個城市真的很不一樣。好平靜。"
+"en": "The city looks so different from up here. So peaceful."
 },
 {
 "start": null,
-"en": "It's funny — down there everything feels so rushed.",
-"zh": "很有趣，在下面一切都很匆忙。"
+"en": "It's funny — down there everything feels so rushed."
 },
 {
 "start": null,
-"en": "Up here, it all just... slows down.",
-"zh": "在這裡，一切都慢了下來……"
+"en": "Up here, it all just... slows down."
 },
 {
 "start": null,
-"en": "That's why we travel.",
-"zh": "這就是我們旅行的原因。"
+"en": "That's why we travel."
 },
 {
 "start": null,
-"en": "To get away from it all and just... recharge.",
-"zh": "遠離一切，就只是為了……重新充電。"
+"en": "To get away from it all and just... recharge."
 },
 {
 "start": null,
-"en": "Good morning! It's such a beautiful day.",
-"zh": "早安！今天真是美好的一天。"
+"en": "Good morning! It's such a beautiful day."
 },
 {
 "start": null,
-"en": "Did you sleep well?",
-"zh": "你睡得好嗎？"
+"en": "Did you sleep well?"
 },
 {
 "start": null,
-"en": "Perfectly. This view is amazing... but my stomach is growling.",
-"zh": "非常好。這個景色很棒……但我肚子在叫了。"
+"en": "Perfectly. This view is amazing... but my stomach is growling."
 },
 {
 "start": null,
-"en": "What time does the breakfast buffet start?",
-"zh": "早餐自助餐幾點開始？"
+"en": "What time does the breakfast buffet start?"
 },
 {
 "start": null,
-"en": "It starts at 7:00.",
-"zh": "七點開始。"
+"en": "It starts at 7:00."
 },
 {
 "start": null,
-"en": "Quick! Let's get up and get changed.",
-"zh": "快！我們起來換衣服吧。"
+"en": "Quick! Let's get up and get changed."
 },
 {
 "start": null,
-"en": "Yeah, I heard the breakfast here is amazing.",
-"zh": "對，我聽說這裡的早餐很棒。"
+"en": "Yeah, I heard the breakfast here is amazing."
 },
 {
 "start": null,
-"en": "We should definitely get there early!",
-"zh": "我們一定要早點去！"
+"en": "We should definitely get there early!"
 },
 {
 "start": null,
-"en": "(At the restaurant) Hello, table for two, please.",
-"zh": "（在餐廳）你好，兩位，謝謝。"
+"en": "(At the restaurant) Hello, table for two, please."
 },
 {
 "start": null,
-"en": "Certainly. Please follow me.",
-"zh": "好的，請跟我來。"
+"en": "Certainly. Please follow me."
 },
 {
 "start": null,
-"en": "Wow, there are so many choices!",
-"zh": "哇，選擇好多！"
+"en": "Wow, there are so many choices!"
 },
 {
 "start": null,
-"en": "I'll start with scrambled eggs, bacon, and toast.",
-"zh": "我先拿炒蛋、培根和吐司。"
+"en": "I'll start with scrambled eggs, bacon, and toast."
 },
 {
 "start": null,
-"en": "I'm getting some freshly squeezed juice first.",
-"zh": "我先拿一些現榨果汁。"
+"en": "I'm getting some freshly squeezed juice first."
 },
 {
 "start": null,
-"en": "Oh look — black truffle omelets made to order.",
-"zh": "哇，你看！黑松露歐姆蛋，現點現做。"
+"en": "Oh look — black truffle omelets made to order."
 },
 {
 "start": null,
-"en": "I have to try one!",
-"zh": "我一定要來一個！"
+"en": "I have to try one!"
 },
 {
 "start": null,
-"en": "And they have smoked salmon too!",
-"zh": "還有燻鮭魚！"
+"en": "And they have smoked salmon too!"
 },
 {
 "start": null,
-"en": "I'm definitely saving room for the soufflé pancakes!",
-"zh": "我一定要留肚子吃舒芙蕾鬆餅！"
+"en": "I'm definitely saving room for the soufflé pancakes!"
 },
 {
 "start": null,
-"en": "Everything looks amazing.",
-"zh": "每樣看起來都很好吃。"
+"en": "Everything looks amazing."
 },
 {
 "start": null,
-"en": "That was such a great breakfast.",
-"zh": "（吃完後）這頓早餐真的太棒了。"
+"en": "That was such a great breakfast."
 },
 {
 "start": null,
-"en": "I'm so full!",
-"zh": "我好飽！"
+"en": "I'm so full!"
 },
 {
 "start": null,
-"en": "Ha, me too!",
-"zh": "哈，我也是！"
+"en": "Ha, me too!"
 },
 {
 "start": null,
-"en": "Hello, I'd like to check out.",
-"zh": "（在櫃檯）你好，我要退房。"
+"en": "Hello, I'd like to check out."
 },
 {
 "start": null,
-"en": "Hello. How was your stay in Room 1205?",
-"zh": "您好。您在 1205 號房住得還滿意嗎？"
+"en": "Hello. How was your stay in Room 1205?"
 },
 {
 "start": null,
-"en": "It was excellent. The new room was very quiet.",
-"zh": "非常好。換的房間很安靜。"
+"en": "It was excellent. The new room was very quiet."
 },
 {
 "start": null,
-"en": "I'm glad you enjoyed it.",
-"zh": "很高興您喜歡。"
+"en": "I'm glad you enjoyed it."
 },
 {
 "start": null,
-"en": "Did you have anything from the mini-bar?",
-"zh": "有使用迷你吧的東西嗎？"
+"en": "Did you have anything from the mini-bar?"
 },
 {
 "start": null,
-"en": "No, I didn't.",
-"zh": "沒有。"
+"en": "No, I didn't."
 },
 {
 "start": null,
-"en": "Okay. Let me pull up your final bill.",
-"zh": "好的，我幫您調出最後的帳單。"
+"en": "Okay. Let me pull up your final bill."
 },
 {
 "start": null,
-"en": "Everything looks good. Here is your receipt.",
-"zh": "都沒問題。這是您的收據。"
+"en": "Everything looks good. Here is your receipt."
 },
 {
 "start": null,
-"en": "Can I leave my luggage here for a few hours?",
-"zh": "我可以把行李寄放在這裡幾個小時嗎？"
+"en": "Can I leave my luggage here for a few hours?"
 },
 {
 "start": null,
-"en": "Of course. We can keep it in the storage room.",
-"zh": "當然可以，我們會幫您放在儲藏室。"
+"en": "Of course. We can keep it in the storage room."
 },
 {
 "start": null,
-"en": "Thank you. I want to walk around the city before I leave.",
-"zh": "謝謝。我想在離開前去城市逛一逛。"
+"en": "Thank you. I want to walk around the city before I leave."
 },
 {
 "start": null,
-"en": "No problem. Here is your luggage tag.",
-"zh": "沒問題。這是您的行李牌。"
+"en": "No problem. Here is your luggage tag."
 },
 {
 "start": null,
-"en": "Thank you for everything. Have a great day!",
-"zh": "謝謝你們的一切。祝你有美好的一天！"
+"en": "Thank you for everything. Have a great day!"
 },
 {
 "start": null,
-"en": "You're very welcome. Safe travels!",
-"zh": "不客氣。祝您旅途平安！"
+"en": "You're very welcome. Safe travels!"
 },
 {
 "start": null,
-"en": "Wow, I really enjoyed our stay!",
-"zh": "哇，我真的很享受這次住宿！"
+"en": "Wow, I really enjoyed our stay!"
 },
 {
 "start": null,
-"en": "Yeah, it's such a beautiful day today.",
-"zh": "對啊，今天天氣真好。"
+"en": "Yeah, it's such a beautiful day today."
 },
 {
 "start": null,
-"en": "Everything was perfect.",
-"zh": "一切都很完美。"
+"en": "Everything was perfect."
 },
 {
 "start": null,
-"en": "Let's go explore before we head home.",
-"zh": "回家前去逛逛吧。"
+"en": "Let's go explore before we head home."
 },
 {
 "start": null,
-"en": "Yes! Let's go!",
-"zh": "好！走吧！"
+"en": "Yes! Let's go!"
 }
 ],
 "words": {
