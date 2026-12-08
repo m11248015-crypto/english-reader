@@ -717,7 +717,23 @@ function baseEn(b) {
   if ((m = b.match(/^(.+?) 的現在式/))) return "present tense of " + m[1];
   return "";
 }
-const ROOTS = {
+// everyday words that appear in pasted subtitles (merged into the dictionary at start)
+const EXTRA_WORDS = {"already": ["ɔlˈrɛdi", "副詞", "已經", ""], "apart": ["əˈpɑrt", "副詞", "fall apart：崩潰、分開", ""], "arms": ["ɑrmz", "名詞", "手臂", "arm 的複數"], "awake": ["əˈweɪk", "形容詞", "醒著的；wide awake：完全清醒", ""], "bad": ["bæd", "形容詞", "糟的；（口語）非常、強烈地", ""], "been": ["bɪn", "動詞", "是、一直（現在完成式）", "be 的過去分詞"], "can't": ["kænt", "助動詞", "不能（can not）；can't help it：忍不住", ""], "car": ["kɑr", "名詞", "汽車", ""], "checked": ["tʃɛkt", "動詞", "查看", "check 的過去分詞"], "checking": ["ˈtʃɛkɪŋ", "動詞", "查看", "check 的 -ing 形"], "crazy": ["ˈkreɪzi", "形容詞", "瘋狂的", ""], "cuz": ["kʌz", "連接詞", "因為（because 的口語寫法）", ""], "driving": ["ˈdraɪvɪŋ", "動詞", "開車", "drive 的 -ing 形"], "enough": ["ɪˈnʌf", "形容詞", "足夠的", ""], "fall": ["fɔl", "動詞", "落下；fall in love：墜入愛河", ""], "falling": ["ˈfɔlɪŋ", "動詞", "落下；陷入", "fall 的 -ing 形"], "fast": ["fæst", "副詞", "快", ""], "feeling": ["ˈfilɪŋ", "動詞", "感覺", "feel 的 -ing 形"], "five": ["faɪv", "數詞", "五", ""], "forget": ["fɚˈɡɛt", "動詞", "忘記", ""], "got": ["ɡɑt", "動詞", "使、讓；得到", "get 的過去式"], "hard": ["hɑrd", "副詞", "用力地、強烈地", ""], "hold": ["hoʊld", "動詞", "抱住、握住", ""], "know": ["noʊ", "動詞", "知道", ""], "late": ["leɪt", "副詞", "晚、到很晚", ""], "little": ["ˈlɪtəl", "形容詞", "小的；a little：有一點", ""], "love": ["lʌv", "名詞／動詞", "愛", ""], "maybe": ["ˈmeɪbi", "副詞", "也許", ""], "near": ["nɪr", "介系詞", "靠近", ""], "never": ["ˈnɛvɚ", "副詞", "從不", ""], "pick": ["pɪk", "名詞", "（字幕可能聽錯，原意不確定）", ""], "plans": ["plænz", "名詞", "計畫", "plan 的複數"], "reckless": ["ˈrɛkləs", "形容詞", "魯莽的、不顧後果的", ""], "same": ["seɪm", "形容詞", "相同的", ""], "seconds": ["ˈsɛkəndz", "名詞", "秒", "second 的複數"], "seeing": ["ˈsiɪŋ", "動詞", "看見", "see 的 -ing 形"], "selfish": ["ˈsɛlfɪʃ", "形容詞", "自私的", ""], "singing": ["ˈsɪŋɪŋ", "名詞", "唱歌", "sing 的 -ing 形"], "somehow": ["ˈsʌmˌhaʊ", "副詞", "不知怎麼地", ""], "something": ["ˈsʌmθɪŋ", "代名詞", "某件事、某種東西", ""], "swear": ["swɛr", "動詞", "發誓", ""], "talk": ["tɔk", "動詞", "說話、談論", ""], "talking": ["ˈtɔkɪŋ", "動詞", "聊天", "talk 的 -ing 形"], "texting": ["ˈtɛkstɪŋ", "動詞", "傳訊息", "text 的 -ing 形"], "there's": ["ðɛrz", "縮寫", "有（there is）", ""], "things": ["θɪŋz", "名詞", "事情、東西", "thing 的複數"], "three": ["θri", "數詞", "三", ""], "tighter": ["ˈtaɪtɚ", "副詞", "更緊地", "tight 的比較級"], "times": ["taɪmz", "名詞", "次數", "time 的複數"], "we're": ["wɪr", "縮寫", "我們是（we are）", ""], "where": ["wɛr", "副詞", "在哪裡", ""], "white": ["waɪt", "形容詞", "白色的", ""], "who": ["hu", "代名詞", "誰", ""], "wide": ["waɪd", "副詞", "完全地；wide awake：完全清醒", ""], "windows": ["ˈwɪndoʊz", "名詞", "窗戶", "window 的複數"], "wondering": ["ˈwʌndərɪŋ", "動詞", "想知道", "wonder 的 -ing 形"], "you've": ["juv", "縮寫", "你已經（you have）", ""]};
+const EXTRA_DEFS = {"already": "before now, or sooner than expected", "apart": "fall apart: break into pieces; (of people) stop being together", "arms": "the two long parts of your body between your shoulders and hands", "awake": "not sleeping; wide awake: completely awake", "bad": "not good; (informal) very much", "been": "used in \"has been / have been\" to talk about time until now", "can't": "cannot; can't help it: you cannot stop yourself", "car": "a road vehicle with four wheels for a few people", "checked": "looked at something to find out about it", "checking": "looking at something to find out about it", "crazy": "very strange or not sensible", "cuz": "because (informal spelling)", "driving": "controlling a car and making it move", "enough": "as much as you need", "fall": "to come down suddenly; fall in love: start to love someone", "falling": "coming down; starting to feel something strongly", "fast": "quickly", "feeling": "having an emotion or a sense of something", "five": "the number 5", "forget": "to stop remembering something", "got": "got me seeing: made me see", "hard": "with a lot of force or feeling", "hold": "to keep someone or something in your arms or hands", "know": "to have information in your mind", "late": "near the end of the day; stay up late: go to bed late", "little": "small; a little: slightly", "love": "a strong feeling of liking someone very much", "maybe": "perhaps; possibly", "near": "close to", "never": "not at any time", "pick": "(this word may be a caption error)", "plans": "ideas about what you will do in the future", "reckless": "doing things without thinking about what might happen", "same": "not different", "seconds": "units of time; there are 60 in a minute", "seeing": "noticing with your eyes; imagining", "selfish": "thinking only about yourself", "singing": "making music with your voice", "somehow": "in some way that is not known", "something": "a thing that is not named", "swear": "to promise that something is true", "talk": "to say things to someone", "talking": "speaking with someone", "texting": "sending written messages by phone", "there's": "there is", "things": "objects or ideas", "three": "the number 3", "tighter": "more firmly; closer", "times": "occasions; five times: on five occasions", "we're": "we are", "where": "in or to which place", "white": "the colour of snow or milk", "who": "which person", "wide": "fully; completely", "windows": "openings in a wall or car with glass", "wondering": "asking yourself about something", "you've": "you have"};
+Object.entries(EXTRA_WORDS).forEach(([w, v]) => { if (!DICT[w]) DICT[w] = v; });
+Object.entries(EXTRA_DEFS).forEach(([w, v]) => { if (!DEF[w]) DEF[w] = v; });
+const ROOTS = {"reckless": "reck（在意，古英文）+ -less（沒有）→ 不在意後果的",
+"selfish": "self（自己）+ -ish（……性質的）→ 只想到自己的",
+"somehow": "some（某種）+ how（方式）→ 不知怎麼地",
+"something": "some（某個）+ thing（東西）",
+"already": "all（全部）+ ready（準備好）→ 已經",
+"forget": "for-（離開、失去）+ get（得到）→ 失去記憶",
+"apart": "a-（在）+ part（部分）→ 分開",
+"enough": "古英文 genōg（足夠）",
+"texting": "text（文字）+ -ing → 傳文字訊息",
+"tighter": "tight（緊的）+ -er（比較級）",
+"awake": "a-（處於……狀態）+ wake（醒）→ 醒著的",
+
 "activity": "act（做）+ -ive（形容詞字尾）+ -ity（名詞字尾）→ 做的事",
 "adults": "adult（成年人）+ -s（複數）",
 "also": "al-（= all 全部）+ so（如此）→ 也",
@@ -906,7 +922,8 @@ function handleBookClick(t) {
 // ---------- quiz ----------
 const SKIP_POS = new Set(["冠詞", "介系詞", "連接詞", "代名詞", "助動詞", "人名"]);
 const SKIP_W = new Set(["is", "are", "was", "be", "did", "do", "have", "as", "well", "there", "too", "also", "not", "no", "so", "more", "first", "few", "any", "every", "some", "many", "now", "only", "why", "what", "when", "say", "time"]);
-const ARTICLE_POOL = Object.keys(DICT).filter(w => !SKIP_POS.has(DICT[w][1]) && !SKIP_W.has(w));
+const ARTICLE_WORDS = new Set(ARTICLES.flatMap(x => x.paras.flat().map(t => t[0])).join(" ").toLowerCase().match(/[a-z']+/g));
+const ARTICLE_POOL = Object.keys(DICT).filter(w => ARTICLE_WORDS.has(w)).filter(w => !SKIP_POS.has(DICT[w][1]) && !SKIP_W.has(w));
 const MODES = { def2w: "看英文解釋，選單字", audio: "聽發音，選單字", w2def: "看單字，選英文解釋" };
 const quiz = { source: "book", mode: "mix", qs: [], i: 0, score: 0, answered: false, missed: [] };
 
@@ -1062,16 +1079,24 @@ function parseSubs(text) {
   }
   if (cues.length) { vid.hasTime = true; return cues; }
   // YouTube "Show transcript" copy: a time line ("0:05" or "1:02:03"), then the text
-  const tl = text.replace(/\r/g, "").split("\n").map(l => l.trim()).filter(Boolean);
+  // YouTube glues a spoken duration to the time ("0:077 秒", "1:051 分鐘 5 秒", "0:07 7 seconds")
+  const dur = /^\s*\d+\s*(?:小時|分鐘|秒|hours?|minutes?|seconds?)(?:[\s,]*\d+\s*(?:分鐘|秒|minutes?|seconds?))*\s*/i;
+  const tl = text.replace(/\r/g, "").split("\n").map(l => l.trim()).filter(Boolean)
+    .map(l => { const m = l.match(/^((?:\d{1,2}:)?\d{1,2}:\d{2})(.*)$/); return m ? (m[1] + " " + m[2].replace(dur, "")).trim() : l; })
+    .filter(l => !new RegExp(dur.source + "$", "i").test(l));
+  const tagless = (t) => clean(t.replace(/\[(?:music|applause|laughter|singing|cheering|音樂|掌聲|笑聲)\]/gi, " "));
   const timeRe = /^(\d{1,2}:)?\d{1,2}:\d{2}$/;
   const inlineRe = /^((?:\d{1,2}:)?\d{1,2}:\d{2})\s+(.+)$/;
   const tc = [];
   for (let k = 0; k < tl.length; k++) {
     let m;
-    if (timeRe.test(tl[k]) && tl[k + 1] && !timeRe.test(tl[k + 1])) { tc.push({ start: parseTime(tl[k]), text: clean(tl[k + 1]) }); k++; }
-    else if ((m = tl[k].match(inlineRe))) tc.push({ start: parseTime(m[1]), text: clean(m[2]) });
-    else if (tc.length && !/秒鐘|分鐘|seconds?$|minutes?$/.test(tl[k])) tc[tc.length - 1].text += " " + clean(tl[k]);
+    if (timeRe.test(tl[k]) && tl[k + 1] && !timeRe.test(tl[k + 1])) { tc.push({ start: parseTime(tl[k]), text: tagless(tl[k + 1]) }); k++; }
+    else if ((m = tl[k].match(inlineRe))) tc.push({ start: parseTime(m[1]), text: tagless(m[2]) });
+    else if (timeRe.test(tl[k])) continue;
+    else if (tc.length) tc[tc.length - 1].text = (tc[tc.length - 1].text + " " + tagless(tl[k])).trim();
   }
+  // drop cues that were only [music] and similar
+  for (let k = tc.length - 1; k >= 0; k--) if (!tc[k].text) tc.splice(k, 1);
   if (tc.length >= 2) {
     tc.forEach((c, k) => { c.end = tc[k + 1] ? tc[k + 1].start : c.start + 4; });
     vid.hasTime = true; return tc;
