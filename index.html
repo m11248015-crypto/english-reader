@@ -1029,8 +1029,7 @@ function ytIdFrom(s) {
   if (m) return m[1];
   return /^[\w-]{11}$/.test(s) ? s : null;
 }
-// subtitles fetched by the "抓取 YouTube 字幕" GitHub workflow live in subs/<id>.vtt
-const FETCH_PAGE = "https://github.com/m11248015-crypto/english-reader/actions/workflows/fetch-subs.yml";
+// subtitles added to the site's library live in subs/<id>.vtt
 async function openYouTubeWithSubs(id) {
   setCues([]); vid.subsText = ""; $("#sub-text").value = "";
   loadYouTube(id);
@@ -1047,11 +1046,13 @@ async function openYouTubeWithSubs(id) {
   const saved = getSaved().find(x => x.id === id);
   if (saved) { applySubs(saved.subs); $("#sub-text").value = saved.subs; box.textContent = "已載入你之前貼過的字幕。"; return; }
   box.className = "sub-status warn";
-  box.innerHTML = `這部影片還沒有字幕。請用下面任一種方法：
+  box.innerHTML = `這部影片還沒有字幕。從 YouTube 複製只要 30 秒：
     <ol>
-      <li><b>自動抓字幕（約 1 分鐘）</b>：<button class="btn-line" id="copy-url">複製影片網址</button>，打開 <a href="${FETCH_PAGE}" target="_blank" rel="noopener">抓取 YouTube 字幕 ↗</a>，按右邊的 <b>Run workflow</b>，把網址貼進去，再按綠色的 <b>Run workflow</b>。等它出現綠色勾勾後，回來按 <button class="btn-line" id="sub-recheck">重新檢查字幕</button>。</li>
-      <li><b>從 YouTube 複製</b>：在 YouTube 影片說明欄最下面按「顯示轉錄稿」，把整段文字選起來複製，貼到下方「沒有字幕檔？也可以直接貼上字幕文字」裡。</li>
-    </ol>`;
+      <li>在 YouTube 打開這部影片（電腦版），往下找到影片說明欄，按「...更多」，最下面按 <b>「顯示轉錄稿」</b>（英文介面是 Show transcript）。</li>
+      <li>右邊會出現一排有時間的英文句子。從第一句的時間開始，按住滑鼠拖到最後一句，按 Ctrl+C（Mac 是 ⌘+C）複製。</li>
+      <li>回到這裡，打開下方「沒有字幕檔？也可以直接貼上字幕文字」，貼上後按「套用這段字幕」。</li>
+    </ol>
+    貼過的字幕會自動存進「我存的影片」，下次不用再貼。也可以把影片網址和轉錄稿傳給 Claude，幫你加進網站的字幕庫，並寫好單字的英英解釋。`;
 }
 function ensureStatus() {
   let b = document.getElementById("sub-status");
@@ -1171,13 +1172,6 @@ function handleVideoClick(t) {
     openYouTubeWithSubs(id); return true;
   }
   if (t.dataset.libVid) { openYouTubeWithSubs(t.dataset.libVid); return true; }
-  if (t.id === "sub-recheck") { if (vid.ytId) openYouTubeWithSubs(vid.ytId); return true; }
-  if (t.id === "copy-url") {
-    const u = "https://www.youtube.com/watch?v=" + vid.ytId;
-    const done = () => { t.textContent = "已複製"; };
-    try { navigator.clipboard.writeText(u).then(done, () => {}); } catch (e) {}
-    return true;
-  }
   if (t.dataset.openVid) {
     const x = getSaved().find(v => v.id === t.dataset.openVid); if (!x) return true;
     loadYouTube(x.id); vid.subsText = x.subs; setCues(parseSubs(x.subs)); $("#sub-text").value = x.subs;
