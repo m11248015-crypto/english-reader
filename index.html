@@ -215,6 +215,8 @@ section.view { display: flex; flex-direction: column; gap: 20px; }
 .now-zh { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .now-zh:empty { display: none; }
 .cue.untimed time { color: var(--muted); opacity: .6; }
+.roots { border-left: 3px solid var(--accent-soft); padding: 2px 0 2px 10px; display: flex; flex-direction: column; gap: 2px; }
+.roots p { margin: 0; line-height: 1.6; font-size: .92rem; }
 .saved-list { display: flex; flex-wrap: wrap; gap: 8px; }
 .saved-item { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; max-width: 100%; }
 .saved-item button { border: none; background: var(--paper); color: var(--ink); padding: 6px 12px; font-size: .85rem; }
@@ -713,6 +715,108 @@ function baseEn(b) {
   if ((m = b.match(/^(.+?) 的現在式/))) return "present tense of " + m[1];
   return "";
 }
+const ROOTS = {
+"activity": "act（做）+ -ive（形容詞字尾）+ -ity（名詞字尾）→ 做的事",
+"adults": "adult（成年人）+ -s（複數）",
+"also": "al-（= all 全部）+ so（如此）→ 也",
+"because": "be-（= by 由於）+ cause（原因）",
+"before": "be-（= by 在）+ fore（前面）",
+"changes": "change（改變）+ -s（複數）",
+"children": "child（孩子）+ -ren（古英文複數字尾）",
+"clearer": "clear（清楚的）+ -er（比較級：更……）",
+"creativity": "create（創造）+ -ive（形容詞字尾）+ -ity（名詞字尾）→ 創造的能力",
+"doctors": "doct（教導，拉丁文 docere）+ -or（人）+ -s（複數）",
+"encourages": "en-（使）+ courage（勇氣）+ -s → 使有勇氣、鼓勵",
+"enjoy": "en-（使）+ joy（快樂）→ 使快樂、享受",
+"exactly": "exact（精確的）+ -ly（副詞字尾）",
+"failure": "fail（失敗）+ -ure（名詞字尾）",
+"forward": "fore（前面）+ -ward（朝……方向）",
+"however": "how（如何）+ ever（無論）",
+"improve": "im-（= in 使）+ prove（= prou 有益）→ 使變好",
+"instead": "in（在）+ stead（位置）→ 代替",
+"morning": "morn（早晨，古英文）+ -ing（名詞字尾）",
+"noticed": "notice（注意）+ -ed（過去式）",
+"people": "拉丁文 populus（民眾）",
+"reduce": "re-（往回）+ duce（引導）→ 往回帶、減少",
+"regular": "regul（規則，同 rule）+ -ar（形容詞字尾）→ 有規律的",
+"relationships": "relate（關聯）+ -ion（名詞字尾）+ -ship（關係、狀態）+ -s",
+"relaxed": "re-（再、回）+ lax（鬆的）+ -ed（形容詞字尾）→ 放鬆的",
+"researchers": "re-（再、反覆）+ search（找）+ -er（人）+ -s → 反覆尋找的人",
+"simply": "simple（簡單的）+ -ly（副詞字尾）",
+"stronger": "strong（強的）+ -er（比較級）",
+"studies": "study（研究）+ -es（複數）",
+"suggest": "sug-（= sub 在下）+ gest（帶來）→ 提出、暗示",
+"walking": "walk（走）+ -ing（動名詞）",
+"weekend": "week（週）+ end（結尾）→ 週末",
+"amazing": "amaze（使驚訝）+ -ing（形容詞字尾：令人……的）",
+"another": "an（一個）+ other（其他的）",
+"anything": "any（任何）+ thing（東西）",
+"available": "a-（= ad 向）+ vail（價值、有用）+ -able（可以……的）→ 可以使用的",
+"bathroom": "bath（洗澡）+ room（房間）",
+"beautiful": "beauty（美）+ -ful（充滿……的）",
+"behind": "be-（在）+ hind（後面）",
+"bigger": "big（大的）+ -er（比較級）",
+"breakfast": "break（打破）+ fast（禁食）→ 結束一夜沒吃東西的第一餐",
+"certainly": "certain（確定的）+ -ly（副詞字尾）",
+"choices": "choice（選擇）+ -s（複數）",
+"comfy": "comf（= comfortable 舒服的）+ -y（口語縮短）",
+"conditioner": "condition（狀態）+ -er（工具、機器）",
+"definitely": "de-（完全）+ fin（界限、結束）+ -ite + -ly（副詞）→ 界線清楚地、一定",
+"deluxe": "de（的）+ luxe（奢華，法文）",
+"deposit": "de-（往下）+ pos（放）+ -it → 先放下的錢",
+"different": "dif-（= dis 分開）+ fer（帶）+ -ent（形容詞字尾）→ 分開的、不同的",
+"early": "ear-（= ere 之前）+ -ly",
+"elevator": "e-（向上）+ lev（舉起）+ -ator（工具）→ 把人往上抬的機器",
+"enjoyed": "en-（使）+ joy（快樂）+ -ed（過去式）",
+"entering": "enter（進入）+ -ing",
+"everything": "every（每個）+ thing（東西）",
+"excellent": "ex-（超出）+ cel（高）+ -ent（形容詞字尾）→ 超群的",
+"explore": "ex-（向外）+ plore（呼喊、尋找）→ 到外面找、探索",
+"extra": "extra-（在……之外）→ 額外的",
+"final": "fin（結束）+ -al（形容詞字尾）→ 最後的",
+"freshly": "fresh（新鮮的）+ -ly（副詞字尾）",
+"garage": "法文 garer（停放）+ -age（場所）",
+"growling": "growl（低吼）+ -ing",
+"housekeeping": "house（房子）+ keep（照顧）+ -ing → 打理房子的工作",
+"include": "in-（在內）+ clude（關閉）→ 關在裡面、包含",
+"includes": "in-（在內）+ clude（關閉）+ -s",
+"luggage": "lug（拖、拉）+ -age（名詞字尾）→ 要拖著走的東西",
+"noisy": "noise（噪音）+ -y（形容詞字尾：充滿……的）",
+"omelets": "法文 omelette（薄蛋餅）+ -s",
+"pancakes": "pan（平底鍋）+ cake（餅）+ -s → 平底鍋煎的餅",
+"parking": "park（停車）+ -ing（名詞字尾）",
+"passport": "pass（通過）+ port（港口）→ 通過港口的文件",
+"patience": "pati（忍受）+ -ence（名詞字尾）→ 耐心",
+"peaceful": "peace（平靜）+ -ful（充滿……的）",
+"perfectly": "per-（完全）+ fect（做）+ -ly → 做得完全、完美地",
+"perfect": "per-（完全）+ fect（做）→ 做得完全的",
+"private": "priv（個人、單獨）+ -ate（形容詞字尾）→ 私人的",
+"receipt": "re-（回）+ ceipt（拿，同 receive）→ 收到錢的證明",
+"recharge": "re-（再）+ charge（充電）→ 重新充電",
+"relaxing": "re-（回）+ lax（鬆的）+ -ing（令人……的）→ 讓人放鬆的",
+"reservation": "re-（往後）+ serv（保留）+ -ation（名詞字尾）→ 預先保留",
+"restaurant": "restaur（恢復，法文 restaurer）+ -ant（場所）→ 讓人恢復體力的地方",
+"sandwich": "來自英國的三明治伯爵（Earl of Sandwich）",
+"someone": "some（某個）+ one（人）",
+"squeezed": "squeeze（擠壓）+ -ed（被……的）",
+"storage": "store（存放）+ -age（場所、名詞字尾）",
+"tomorrow": "to（到）+ morrow（早晨，古英文）",
+"tonight": "to（這）+ night（夜晚）",
+"towels": "towel（毛巾）+ -s",
+"traffic": "tra-（= trans 穿過）+ ffic（來回、交易）→ 往來的車流",
+"upgrade": "up（往上）+ grade（等級）→ 升級",
+"view": "vi（看）+ -ew → 看到的景色",
+"welcome": "wel（= well 好）+ come（來）→ 你來得好",
+"evening": "even（傍晚，古英文 æfen）+ -ing",
+"scrambled": "scramble（攪亂）+ -ed（被……的）→ 攪拌過的",
+"smoked": "smoke（煙）+ -ed（被……的）→ 煙燻過的",
+"smoking": "smoke（抽菸）+ -ing；non-smoking：non-（不）+ smoking → 禁菸",
+"non": "non-（不、非）"
+};
+function rootHtml(w) {
+  const r = ROOTS[(w || "").toLowerCase()];
+  return `<div class="roots"><span class="label">字根拆解</span>${r ? `<p>${esc(r)}</p>` : `<p class="note">基礎單字，沒有字首、字根可以拆。</p>`}</div>`;
+}
 function defOf(w) { return DEF[w.toLowerCase()] || ""; }
 // Chinese is always placed last and hidden until the learner asks for it
 function zhReveal(inner, label) {
@@ -768,6 +872,7 @@ function renderWords() {
         </div>
         <p class="def"><span class="pos">${posEn(b.pos)}</span>${esc(defOf(b.w))}</p>
         ${baseEn(b.base) ? `<p class="base">${baseEn(b.base)}</p>` : ""}
+        ${rootHtml(b.w)}
         ${b.en ? `<p class="ex">${highlight(b.en, b.w)}</p>` : ""}
         <div class="zh-wrap">${zhReveal(`<p class="zh-mean"><span class="pos">${b.pos}</span>${b.zh}</p>${b.zhs ? `<p class="ex-zh">${esc(b.zhs)}</p>` : ""}`)}</div>
         <div class="stats"><span>答對 ${b.ok} 次・答錯 ${b.bad} 次</span><button class="link-btn" data-remove="${esc(b.w)}">移除</button></div>
@@ -1000,7 +1105,7 @@ function renderNowLine() {
   const el = $("#now-line");
   el.classList.toggle("masked", vid.masked);
   el.innerHTML = c ? wordsHtml(c.text) : `<span class="note">${vid.cues.length ? "播放影片，或點右邊任一句字幕開始。" : "還沒有字幕。可以先看影片，再到上方加入字幕檔。"}</span>`;
-  $("#now-zh").innerHTML = c && c.zh ? zhReveal(`<p class="sent-zh">${esc(c.zh)}</p>`, "看這句中文") : "";
+  $("#now-zh").innerHTML = c && c.zh ? zhReveal(`<p class="sent-zh">${esc(c.zh)}</p>`, "整句翻譯") : "";
 }
 function renderVCard() {
   const el = $("#vcard");
@@ -1011,7 +1116,7 @@ function renderVCard() {
       <div><p class="word">${esc(w)}</p>${d ? `<span class="ipa">/${d[0]}/</span>` : ""}</div>
       <button class="speak" data-say="${esc(w)}" aria-label="播放 ${esc(w)} 的發音">${SPEAKER}</button>
     </div>
-    ${d ? `<p class="def"><span class="pos">${posEn(d[1])}</span>${esc(defOf(w))}</p>${baseEn(d[3]) ? `<p class="base">${baseEn(d[3])}</p>` : ""}
+    ${d ? `<p class="def"><span class="pos">${posEn(d[1])}</span>${esc(defOf(w))}</p>${baseEn(d[3]) ? `<p class="base">${baseEn(d[3])}</p>` : ""}${rootHtml(w)}
       <div class="zh-wrap">${zhReveal(`<p class="zh-mean"><span class="pos">${d[1]}</span>${d[2]}</p>`, "看中文解釋")}</div>
       <div class="row">${inBook(w) ? `<button class="btn-add on" id="v-book">✓ 已在生字簿（點此移除）</button>` : `<button class="btn-add" id="v-book">＋ 加入生字簿</button>`}</div>`
       : `<p class="empty">這個字還沒有收錄解釋。可以先聽發音，或直接開線上英英字典查：</p>
@@ -1361,7 +1466,7 @@ function renderCard() {
         <div><p class="word">${esc(word)}</p>${d ? `<span class="ipa">/${d[0]}/</span>` : ""}</div>
         <button class="speak" id="say-word" aria-label="播放 ${esc(word)} 的發音">${SPEAKER}</button>
       </div>
-      ${d ? `<p class="def"><span class="pos">${posEn(d[1])}</span>${esc(defOf(word))}</p>${baseEn(d[3]) ? `<p class="base">${baseEn(d[3])}</p>` : ""}
+      ${d ? `<p class="def"><span class="pos">${posEn(d[1])}</span>${esc(defOf(word))}</p>${baseEn(d[3]) ? `<p class="base">${baseEn(d[3])}</p>` : ""}${rootHtml(word)}
         <div class="zh-wrap">${zhReveal(`<p class="zh-mean"><span class="pos">${d[1]}</span>${d[2]}</p>${d[3] ? `<p class="base">${d[3]}</p>` : ""}`, "看中文解釋")}</div>
         <div class="row">${inBook(word)
           ? `<button class="btn-add on" id="toggle-book">✓ 已在生字簿（點此移除）</button>`
@@ -1375,7 +1480,7 @@ function renderCard() {
         <button class="btn-line" id="say-sent">▶ 朗讀這句</button>
         <button class="btn-line" id="say-sent-slow">▶ 慢速再聽</button>
       </div>
-      <div class="zh-wrap">${zhReveal(`<p class="sent-zh">${esc(sent[1])}</p>`, "看整句中文")}</div>
+      <div class="zh-wrap">${zhReveal(`<p class="sent-zh">${esc(sent[1])}</p>`, "整句翻譯")}</div>
     </div>`;
 }
 
