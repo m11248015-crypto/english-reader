@@ -1078,7 +1078,23 @@ function parseSubs(text) {
   }
   // plain text: one line per cue, no timing
   vid.hasTime = false;
-  return text.replace(/\r/g, "").split("\n").map(clean).filter(Boolean).map(t => ({ start: null, end: null, text: t }));
+  // plain lines: "01｜English" numbering is dropped, a Chinese line becomes the translation of the line above
+  const out = [];
+  const cjk = /[\u3400-\u9fff\uf900-\ufaff\u2e80-\u2fdf]/;
+  for (let line of text.replace(/\r/g, "").split("\n").map(clean)) {
+    if (!line) continue;
+    line = line.replace(/^\d{1,3}\s*[｜|.、)]\s*/, "");
+    if (!/[A-Za-z]/.test(line) || (line.match(new RegExp(cjk.source, "g")) || []).length > (line.match(/[A-Za-z]/g) || []).length) {
+      const zh = line.replace(/[\u2e80-\u2fdf]/g, ch => ch.normalize("NFKC")).replace(/飯店住宿英文\s*\d+/g, "").trim();
+      if (zh && out.length && cjk.test(zh)) out[out.length - 1].zh = (out[out.length - 1].zh ? out[out.length - 1].zh + " " : "") + zh;
+      continue;
+    }
+    // an English line with page-number noise or Chinese glued on the end
+    const m = line.replace(/[\u2e80-\u2fdf]/g, ch => ch.normalize("NFKC")).replace(/飯店住宿英文\s*\d+/g, "").match(/^(.*?[A-Za-z0-9.!?'")\]])\s*([\u3400-\u9fff（].*)?$/);
+    const en = (m ? m[1] : line).trim();
+    out.push({ start: null, end: null, text: en, zh: m && m[2] ? m[2].trim() : "" });
+  }
+  return out;
 }
 function fmt(t) { if (t === null) return ""; const m = Math.floor(t / 60), s = Math.floor(t % 60); return m + ":" + String(s).padStart(2, "0"); }
 function wordsHtml(text) {
@@ -1248,11 +1264,16 @@ function ensureStatus() {
   if (!b) { b = document.createElement("div"); b.id = "sub-status"; document.querySelector("#video-setup .pick-grid").after(b); }
   return b;
 }
+const LIB = new Set();
 async function renderLibrary() {
   const el = $("#sub-library");
   try {
     const r = await fetch("subs/index.json?t=" + Date.now()); if (!r.ok) return;
     const list = await r.json();
+    list.forEach(x => LIB.add(x.id));
+    // a lesson in the site library replaces the copy pasted earlier on this device
+    const mine = getSaved(); const keep = mine.filter(x => !LIB.has(x.id));
+    if (keep.length !== mine.length) putSaved(keep);
     el.innerHTML = list.length ? `<div class="label">字幕庫（已有字幕，點一下直接開始）</div><div class="saved-list">${list.map(x =>
       `<span class="saved-item"><button data-lib-vid="${esc(x.id)}" title="${esc(x.title)}">▶ ${esc(x.title)}</button></span>`).join("")}</div>` : "";
   } catch (e) {}
@@ -1377,6 +1398,7 @@ function handleVideoClick(t) {
     try { navigator.clipboard.writeText(txt).then(() => { t.textContent = "已複製，貼給 Claude 就可以"; }, () => {}); } catch (e) {}
     return true;
   }
+  if (t.dataset.openVid && LIB.has(t.dataset.openVid)) { openYouTubeWithSubs(t.dataset.openVid); return true; }
   if (t.dataset.openVid) {
     const x = getSaved().find(v => v.id === t.dataset.openVid); if (!x) return true;
     loadYouTube(x.id); vid.subsText = x.subs; setCues(parseSubs(x.subs)); $("#sub-text").value = x.subs;
