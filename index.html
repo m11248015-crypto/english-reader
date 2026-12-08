@@ -209,6 +209,12 @@ section.view { display: flex; flex-direction: column; gap: 20px; }
 .sub-status.warn { background: var(--zh-bg); }
 .sub-status ol { margin: 0; padding-left: 1.3em; }
 .sub-status a { color: var(--accent); font-weight: 700; }
+.sync-panel { border: 2px solid var(--accent); border-radius: 12px; padding: 14px 16px; background: var(--accent-soft); display: flex; flex-direction: column; gap: 10px; line-height: 1.6; }
+.sync-panel .big-btn { border: none; background: var(--accent); color: var(--paper); border-radius: 10px; padding: 14px 18px; font-size: 1.05rem; font-weight: 700; }
+.sync-next { font-family: var(--f-read); font-size: 1.1rem; }
+.now-zh { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.now-zh:empty { display: none; }
+.cue.untimed time { color: var(--muted); opacity: .6; }
 .saved-list { display: flex; flex-wrap: wrap; gap: 8px; }
 .saved-item { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; max-width: 100%; }
 .saved-item button { border: none; background: var(--paper); color: var(--ink); padding: 6px 12px; font-size: .85rem; }
@@ -348,13 +354,16 @@ section.view { display: flex; flex-direction: column; gap: 20px; }
         <div class="player"><video id="player" controls playsinline></video><div class="yt-box" id="yt-box" hidden><div id="yt-player"></div></div></div>
         <div class="row vcontrols">
           <button class="chip" id="v-prev">⟲ 上一句</button>
+          <button class="chip" id="v-sync" aria-pressed="false">⏱ 對時模式</button>
           <button class="chip" id="v-loop" aria-pressed="false">🔁 單句重複</button>
           <button class="chip" id="v-hide" aria-pressed="false">隱藏字幕（純聽力）</button>
           <span class="note">速度</span>
           <button class="chip" data-vrate="0.75" aria-pressed="false">0.75×</button>
           <button class="chip" data-vrate="1" aria-pressed="true">1×</button>
         </div>
+        <div class="sync-panel" id="sync-panel" hidden></div>
         <div class="now-line" id="now-line" aria-live="polite"></div>
+        <div class="now-zh" id="now-zh"></div>
         <div class="card vcard" id="vcard"></div>
       </div>
       <div class="cue-col">
@@ -724,7 +733,7 @@ function saveBook() {
 function inBook(w) { w = w.toLowerCase(); return book.some(b => b.w === w); }
 function addToBook(w, sent, src) {
   w = w.toLowerCase(); const d = DICT[w]; if (!d || inBook(w)) return;
-  book.unshift({ w, ipa: d[0], pos: d[1], zh: d[2], base: d[3] || "", en: sent ? sent[0] : "", zhs: sent ? sent[1] : "", src: src || "", added: Date.now(), ok: 0, bad: 0 });
+  book.unshift({ w, ipa: d[0], pos: d[1], zh: d[2], base: d[3] || "", def: DEF[w] || "", en: sent ? sent[0] : "", zhs: sent ? sent[1] : "", src: src || "", added: Date.now(), ok: 0, bad: 0 });
   saveBook();
 }
 function removeFromBook(w) { book = book.filter(b => b.w !== w.toLowerCase()); saveBook(); }
@@ -966,15 +975,24 @@ function parseSubs(text) {
 }
 function fmt(t) { if (t === null) return ""; const m = Math.floor(t / 60), s = Math.floor(t % 60); return m + ":" + String(s).padStart(2, "0"); }
 function wordsHtml(text) {
-  return text.split(/([A-Za-z']+)/).map(tok => /^[A-Za-z']+$/.test(tok)
+  return text.split(/([A-Za-zÀ-ÿ']+)/).map(tok => /^[A-Za-zÀ-ÿ']+$/.test(tok)
     ? `<span class="vw${inBook(tok) ? " saved" : ""}" tabindex="0" role="button" data-vw="${tok}">${tok}</span>` : esc(tok)).join("");
 }
-function applySubs(text) { vid.subsText = text; setCues(parseSubs(text)); saveLesson(); }
+function applySubs(text) { vid.lessonId = null; vid.subsText = text; setCues(parseSubs(text)); saveLesson(); }
 function setCues(cues) {
   vid.cues = cues; vid.cur = -1;
-  $("#cues").innerHTML = cues.map((c, i) => `<li class="cue" data-cue="${i}"><time>${fmt(c.start)}</time><span>${esc(c.text)}</span></li>`).join("");
-  $("#sub-name").textContent = cues.length ? `已載入 ${cues.length} 句字幕${vid.hasTime ? "" : "（沒有時間碼，無法同步）"}` : (vid.subsText ? "沒有讀到字幕，請確認是 .srt、.vtt 或 YouTube 轉錄稿的文字" : "尚未選擇");
+  renderCueList();
+  $("#sub-name").textContent = cues.length ? `已載入 ${cues.length} 句字幕${vid.hasTime ? "" : "（還沒有時間，可以用「對時模式」對上影片）"}` : (vid.subsText ? "沒有讀到字幕，請確認是 .srt、.vtt 或 YouTube 轉錄稿的文字" : "尚未選擇");
   renderNowLine(); renderVCard(); updateVideoMain();
+}
+function renderCueList() {
+  $("#cues").innerHTML = vid.cues.map((c, i) => `<li class="cue${c.start === null ? " untimed" : ""}${i === vid.cur ? " on" : ""}" data-cue="${i}"><time>${c.start === null ? (i + 1) + "." : fmt(c.start)}</time><span>${esc(c.text)}</span></li>`).join("");
+}
+// fill in end times and decide whether the video can follow the subtitles
+function finishTimes() {
+  const timed = vid.cues.filter(c => c.start !== null);
+  vid.hasTime = timed.length > 0;
+  timed.forEach((c, k) => { c.end = timed[k + 1] ? timed[k + 1].start : c.start + 5; });
 }
 function updateVideoMain() { $("#video-main").hidden = !(vid.url || vid.ytId || vid.cues.length); }
 function renderNowLine() {
@@ -982,6 +1000,7 @@ function renderNowLine() {
   const el = $("#now-line");
   el.classList.toggle("masked", vid.masked);
   el.innerHTML = c ? wordsHtml(c.text) : `<span class="note">${vid.cues.length ? "播放影片，或點右邊任一句字幕開始。" : "還沒有字幕。可以先看影片，再到上方加入字幕檔。"}</span>`;
+  $("#now-zh").innerHTML = c && c.zh ? zhReveal(`<p class="sent-zh">${esc(c.zh)}</p>`, "看這句中文") : "";
 }
 function renderVCard() {
   const el = $("#vcard");
@@ -1029,12 +1048,75 @@ function ytIdFrom(s) {
   if (m) return m[1];
   return /^[\w-]{11}$/.test(s) ? s : null;
 }
-// subtitles added to the site's library live in subs/<id>.vtt
+// every line already has a time: offer to redo instead of silently restarting
+function confirmRedo() {
+  const el = $("#sync-panel"); el.hidden = false; $("#v-sync").setAttribute("aria-pressed", "true");
+  el.innerHTML = `<b>每一句都已經有時間了。</b><span>要從頭重新對時嗎？</span>
+    <div class="row"><button class="big-btn" id="sync-redo">從頭重新對時</button><button class="btn-line" id="sync-copy">複製時間</button><button class="btn-line" id="sync-end">取消</button></div>`;
+  return false;
+}
+// subtitles added to the site's library live in subs/<id>.json (lessons) or subs/<id>.vtt
+function syncKey(id) { return "reader-sync-" + id; }
+function loadLesson(lesson) {
+  Object.entries(lesson.words || {}).forEach(([w, d]) => {
+    if (!DICT[w]) DICT[w] = [d[0], d[1], d[2], d[3] || ""];
+    if (!DEF[w]) DEF[w] = d[4] || "";
+  });
+  let mine = null;
+  try { mine = JSON.parse(localStorage.getItem(syncKey(lesson.id))); } catch (e) {}
+  const cues = lesson.lines.map((l, i) => ({
+    start: l.start !== null && l.start !== undefined ? l.start : (mine && typeof mine[i] === "number" ? mine[i] : null),
+    end: null, text: l.en, zh: l.zh || ""
+  }));
+  vid.lessonId = lesson.id; vid.subsText = "";
+  vid.cues = cues; vid.cur = -1; finishTimes(); setCues(cues);
+}
+function saveSync() {
+  if (!vid.lessonId) return;
+  try { localStorage.setItem(syncKey(vid.lessonId), JSON.stringify(vid.cues.map(c => c.start))); } catch (e) {}
+}
+function renderSync() {
+  const el = $("#sync-panel");
+  el.hidden = !vid.sync;
+  $("#v-sync").setAttribute("aria-pressed", String(!!vid.sync));
+  if (!vid.sync) return;
+  const i = vid.syncIdx; const next = vid.cues[i];
+  const done = vid.cues.filter(c => c.start !== null).length;
+  el.innerHTML = next ? `
+    <b>對時模式</b>
+    <span>播放影片。聽到下面這句<b>開始說</b>的時候，按「這句開始了」（按過一次按鈕後，電腦也可以改按空白鍵）。按錯了就按「上一句重按」。</span>
+    <span class="note">第 ${i + 1} / ${vid.cues.length} 句・已對好 ${done} 句</span>
+    <span class="sync-next">${esc(next.text)}</span>
+    <div class="row"><button class="big-btn" id="sync-mark">這句開始了</button><button class="btn-line" id="sync-back">上一句重按</button><button class="btn-line" id="sync-end">先停在這裡</button></div>`
+    : `<b>全部對好了！</b><span>字幕現在會跟著影片走，也記在這台裝置裡。想讓其他裝置也能用，按「複製時間」，把內容貼給 Claude 加進網站。</span>
+    <div class="row"><button class="big-btn" id="sync-copy">複製時間</button><button class="btn-line" id="sync-end">完成</button></div>`;
+}
+function syncMark() {
+  const c = vid.cues[vid.syncIdx]; if (!c) return;
+  c.start = Math.max(0, Math.round((P.time() - 0.3) * 10) / 10);
+  for (let k = vid.syncIdx + 1; k < vid.cues.length; k++) if (vid.cues[k].start !== null && vid.cues[k].start < c.start) vid.cues[k].start = null;
+  setCur(vid.syncIdx); vid.syncIdx++;
+  finishTimes(); saveSync(); renderCueList(); renderSync();
+}
+function syncText() {
+  return "字幕時間 " + vid.lessonId + "\n" + vid.cues.map((c, i) => (i + 1) + " " + (c.start === null ? "-" : c.start)).join("\n");
+}
 async function openYouTubeWithSubs(id) {
+  vid.lessonId = null; vid.sync = false; renderSync();
   setCues([]); vid.subsText = ""; $("#sub-text").value = "";
   loadYouTube(id);
   const box = ensureStatus();
   box.className = "sub-status"; box.textContent = "正在找這部影片的字幕…";
+  let lesson = null;
+  try { const r = await fetch("subs/" + id + ".json?t=" + Date.now()); if (r.ok) lesson = await r.json(); } catch (e) {}
+  if (vid.ytId !== id) return;
+  if (lesson) {
+    loadLesson(lesson);
+    box.innerHTML = vid.hasTime
+      ? `已載入「${esc(lesson.title)}」的字幕（${vid.cues.length} 句），字幕裡的單字都有英英解釋。`
+      : `<div>已載入「${esc(lesson.title)}」的字幕（${vid.cues.length} 句），字幕裡的單字都有英英解釋。</div><div>這份字幕還沒有時間。請按影片下方的 <b>⏱ 對時模式</b>，邊看影片邊按按鈕，花大約一部影片的時間就能對好，之後字幕就會跟著影片走。</div>`;
+    return;
+  }
   let text = null;
   try { const r = await fetch("subs/" + id + ".vtt?t=" + Date.now()); if (r.ok) text = await r.text(); } catch (e) {}
   if (vid.ytId !== id) return;
@@ -1117,7 +1199,8 @@ function onTime() {
   if (vid.loop && c && t >= c.end - 0.05) { P.seek(c.start); return; }
   if (vid.loop && c && t >= c.start) return;
   let i = -1;
-  for (let k = 0; k < vid.cues.length; k++) { if (vid.cues[k].start <= t + 0.05) i = k; else break; }
+  if (vid.sync) return;
+  for (let k = 0; k < vid.cues.length; k++) { const st = vid.cues[k].start; if (st === null) continue; if (st <= t + 0.05) i = k; else break; }
   if (i >= 0) setCur(i);
 }
 function seekCue(i) {
@@ -1162,7 +1245,7 @@ function handleVideoClick(t) {
   }
   if (t.id === "v-book" && vid.sel) {
     const w = vid.sel.w.toLowerCase(); const c = vid.cues[vid.cur];
-    if (inBook(w)) removeFromBook(w); else addToBook(w, c ? [c.text, ""] : null, $("#video-name").textContent || "影片");
+    if (inBook(w)) removeFromBook(w); else addToBook(w, c ? [c.text, c.zh || ""] : null, $("#video-name").textContent || "影片");
     renderVCard(); renderNowLine(); return true;
   }
   if (t.id === "sub-apply") { applySubs($("#sub-text").value); return true; }
@@ -1172,6 +1255,21 @@ function handleVideoClick(t) {
     openYouTubeWithSubs(id); return true;
   }
   if (t.dataset.libVid) { openYouTubeWithSubs(t.dataset.libVid); return true; }
+  if (t.id === "v-sync") {
+    if (!vid.cues.length) return true;
+    vid.sync = !vid.sync;
+    if (vid.sync) { const f = vid.cues.findIndex(c => c.start === null); vid.syncIdx = f < 0 ? vid.cues.length : f; if (vid.syncIdx === vid.cues.length && !confirmRedo(t)) { vid.sync = false; return true; } }
+    renderSync(); return true;
+  }
+  if (t.id === "sync-redo") { vid.cues.forEach(c => c.start = null); vid.syncIdx = 0; vid.sync = true; finishTimes(); saveSync(); renderCueList(); renderSync(); P.seek(0); return true; }
+  if (t.id === "sync-mark") { syncMark(); return true; }
+  if (t.id === "sync-back") { if (vid.syncIdx > 0) { vid.syncIdx--; const c = vid.cues[vid.syncIdx]; const back = c.start; c.start = null; finishTimes(); saveSync(); renderCueList(); renderSync(); if (back !== null) P.seek(Math.max(0, back - 2)); } return true; }
+  if (t.id === "sync-end") { vid.sync = false; renderSync(); return true; }
+  if (t.id === "sync-copy") {
+    const txt = syncText();
+    try { navigator.clipboard.writeText(txt).then(() => { t.textContent = "已複製，貼給 Claude 就可以"; }, () => {}); } catch (e) {}
+    return true;
+  }
   if (t.dataset.openVid) {
     const x = getSaved().find(v => v.id === t.dataset.openVid); if (!x) return true;
     loadYouTube(x.id); vid.subsText = x.subs; setCues(parseSubs(x.subs)); $("#sub-text").value = x.subs;
@@ -1368,6 +1466,7 @@ document.addEventListener("click", (e) => {
   }
 });
 document.addEventListener("keydown", (e) => {
+  if (vid.sync && e.key === " " && !/INPUT|TEXTAREA|BUTTON/.test(document.activeElement && document.activeElement.tagName)) { e.preventDefault(); syncMark(); return; }
   if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("w")) {
     e.preventDefault(); e.target.click();
   }
@@ -1375,6 +1474,7 @@ document.addEventListener("keydown", (e) => {
 
 renderTabs();
 renderArticle();
+book.forEach(b => { if (!DICT[b.w]) DICT[b.w] = [b.ipa, b.pos, b.zh, b.base || ""]; if (!DEF[b.w] && b.def) DEF[b.w] = b.def; });
 saveBook();
 wireVideo();
 showView();

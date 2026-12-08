@@ -1,0 +1,2196 @@
+{
+"id": "d0QtsHsAbTE",
+"title": "飯店住宿英文（Hotel English）",
+"level": "初級 A2",
+"lines": [
+{
+"start": null,
+"en": "Good evening. I don't have a reservation.",
+"zh": "晚安。我沒有預訂。"
+},
+{
+"start": null,
+"en": "Do you have any rooms available for tonight?",
+"zh": "今晚還有空房嗎？"
+},
+{
+"start": null,
+"en": "Sure! How many people is it for?",
+"zh": "當然！請問幾位？"
+},
+{
+"start": null,
+"en": "Just for two people.",
+"zh": "只有兩個人。"
+},
+{
+"start": null,
+"en": "Let me check... Yes, we have rooms available.",
+"zh": "我查一下……有的，我們還有空房。"
+},
+{
+"start": null,
+"en": "Would you like one bed or two?",
+"zh": "您想要一張床還是兩張床？"
+},
+{
+"start": null,
+"en": "One bed, please.",
+"zh": "一張床，謝謝。"
+},
+{
+"start": null,
+"en": "Okay. The Standard Queen is $150, and the Deluxe King is $200.",
+"zh": "好的。標準大床房是 150 美元，豪華特大床房是 200 美元。"
+},
+{
+"start": null,
+"en": "Does that price include breakfast?",
+"zh": "這個價格有含早餐嗎？"
+},
+{
+"start": null,
+"en": "Yes, it includes a full buffet breakfast.",
+"zh": "有的，含豐盛的自助早餐。"
+},
+{
+"start": null,
+"en": "Okay, I'll take the Standard Queen.",
+"zh": "好，我要標準大床房。"
+},
+{
+"start": null,
+"en": "May I see your passport and a credit card for the deposit?",
+"zh": "可以看一下您的護照，還有押金用的信用卡嗎？"
+},
+{
+"start": null,
+"en": "Here you go. Is there free parking here?",
+"zh": "給你。這裡有免費停車嗎？"
+},
+{
+"start": null,
+"en": "Yes, the parking garage is behind the hotel.",
+"zh": "有的，停車場在飯店後面。"
+},
+{
+"start": null,
+"en": "Great.",
+"zh": "太好了。"
+},
+{
+"start": null,
+"en": "What time is check-out tomorrow?",
+"zh": "明天幾點退房？"
+},
+{
+"start": null,
+"en": "Check-out is at 11:00 AM.",
+"zh": "退房時間是上午 11 點。"
+},
+{
+"start": null,
+"en": "Here is your key card, Room 305.",
+"zh": "這是您的房卡，305 號房。"
+},
+{
+"start": null,
+"en": "The elevator is right there.",
+"zh": "電梯就在那裡。"
+},
+{
+"start": null,
+"en": "Enjoy your stay!",
+"zh": "祝您住得愉快！"
+},
+{
+"start": null,
+"en": "Thank you.",
+"zh": "謝謝。"
+},
+{
+"start": null,
+"en": "(Entering the room) Hmm... it's a bit small.",
+"zh": "（走進房間）嗯……有點小。"
+},
+{
+"start": null,
+"en": "The window is tiny.",
+"zh": "窗戶好小。"
+},
+{
+"start": null,
+"en": "(Sniffing) Wait, it smells like smoke in here.",
+"zh": "（聞了聞）等等，這裡有菸味。"
+},
+{
+"start": null,
+"en": "And the air conditioner is making a loud noise.",
+"zh": "而且冷氣的聲音很大。"
+},
+{
+"start": null,
+"en": "I should call the front desk.",
+"zh": "我應該打電話給櫃檯。"
+},
+{
+"start": null,
+"en": "(On the phone) Hello, this is Room 305.",
+"zh": "（講電話）你好，這裡是 305 號房。"
+},
+{
+"start": null,
+"en": "Hello, how can I help you?",
+"zh": "您好，有什麼可以幫您的嗎？"
+},
+{
+"start": null,
+"en": "My room has a strong smell of smoke.",
+"zh": "我的房間菸味很重。"
+},
+{
+"start": null,
+"en": "Also, it is very noisy because of the street traffic.",
+"zh": "而且因為街上的車流，很吵。"
+},
+{
+"start": null,
+"en": "I'm very sorry. We are a non-smoking hotel.",
+"zh": "非常抱歉。我們是禁菸飯店。"
+},
+{
+"start": null,
+"en": "Let me see if we have another room for you.",
+"zh": "我看看有沒有別的房間可以給您。"
+},
+{
+"start": null,
+"en": "Yes, we can change your room for you.",
+"zh": "可以，我們可以幫您換房間。"
+},
+{
+"start": null,
+"en": "Could you please come down to the desk?",
+"zh": "可以麻煩您下來櫃檯一趟嗎？"
+},
+{
+"start": null,
+"en": "Okay, I'll be right down.",
+"zh": "好，我馬上下去。"
+},
+{
+"start": null,
+"en": "Can I move to a higher floor?",
+"zh": "我可以換到高一點的樓層嗎？"
+},
+{
+"start": null,
+"en": "We have a Deluxe Room on the 12th floor. It's very quiet.",
+"zh": "我們在 12 樓有一間豪華房，非常安靜。"
+},
+{
+"start": null,
+"en": "Is it bigger than the standard room?",
+"zh": "它比標準房大嗎？"
+},
+{
+"start": null,
+"en": "Yes, it has a king-size bed and a city view.",
+"zh": "是的，有一張特大雙人床和城市景觀。"
+},
+{
+"start": null,
+"en": "How much extra is it?",
+"zh": "需要額外付多少錢？"
+},
+{
+"start": null,
+"en": "It's an extra $50 per night.",
+"zh": "每晚額外 50 美元。"
+},
+{
+"start": null,
+"en": "Does it have a balcony?",
+"zh": "有陽台嗎？"
+},
+{
+"start": null,
+"en": "Yes, it has a private balcony.",
+"zh": "有的，有一個私人陽台。"
+},
+{
+"start": null,
+"en": "Okay, I'll pay for the upgrade.",
+"zh": "好，我要升級。"
+},
+{
+"start": null,
+"en": "Thank you for your patience.",
+"zh": "感謝您的耐心等候。"
+},
+{
+"start": null,
+"en": "Here is your new key for Room 1205.",
+"zh": "這是您新的房卡，1205 號房。"
+},
+{
+"start": null,
+"en": "Wow! This is much better.",
+"zh": "（進入新房間）哇！這好多了。"
+},
+{
+"start": null,
+"en": "The view is beautiful. I can see the whole city.",
+"zh": "景色好美。我可以看到整個城市。"
+},
+{
+"start": null,
+"en": "Wow, the bed feels so soft and comfy!",
+"zh": "哇，床好軟好舒服！"
+},
+{
+"start": null,
+"en": "The bathroom is amazing!",
+"zh": "浴室超棒的！"
+},
+{
+"start": null,
+"en": "It's so clean and bright.",
+"zh": "好乾淨又明亮。"
+},
+{
+"start": null,
+"en": "There are plenty of towels and nice soap.",
+"zh": "有很多毛巾和好用的肥皂。"
+},
+{
+"start": null,
+"en": "I'm going to take a relaxing hot shower.",
+"zh": "我要去洗個舒服的熱水澡。"
+},
+{
+"start": null,
+"en": "(Picking up the phone) Hello, Room Service?",
+"zh": "（拿起電話）你好，客房服務嗎？"
+},
+{
+"start": null,
+"en": "Yes, what would you like to order?",
+"zh": "是的，請問您想點什麼？"
+},
+{
+"start": null,
+"en": "Can I have a club sandwich and an orange juice?",
+"zh": "可以給我一個總匯三明治和一杯柳橙汁嗎？"
+},
+{
+"start": null,
+"en": "Of course. It will be there in 20 minutes.",
+"zh": "當然可以。20 分鐘後送到。"
+},
+{
+"start": null,
+"en": "Also, can I have an extra blanket?",
+"zh": "另外，可以再給我一條毯子嗎？"
+},
+{
+"start": null,
+"en": "Sure, I will send someone from housekeeping.",
+"zh": "當然，我會請房務人員送過去。"
+},
+{
+"start": null,
+"en": "Is there anything else?",
+"zh": "還有其他需要嗎？"
+},
+{
+"start": null,
+"en": "No, that's all for now. Thanks.",
+"zh": "沒有了，這樣就好，謝謝。"
+},
+{
+"start": null,
+"en": "Wow... this view. I could stay out here all night.",
+"zh": "（在陽台）哇……這個景色。我可以在這裡待一整晚。"
+},
+{
+"start": null,
+"en": "The city looks so different from up here. So peaceful.",
+"zh": "從這裡看整個城市真的很不一樣。好平靜。"
+},
+{
+"start": null,
+"en": "It's funny — down there everything feels so rushed.",
+"zh": "很有趣，在下面一切都很匆忙。"
+},
+{
+"start": null,
+"en": "Up here, it all just... slows down.",
+"zh": "在這裡，一切都慢了下來……"
+},
+{
+"start": null,
+"en": "That's why we travel.",
+"zh": "這就是我們旅行的原因。"
+},
+{
+"start": null,
+"en": "To get away from it all and just... recharge.",
+"zh": "遠離一切，就只是為了……重新充電。"
+},
+{
+"start": null,
+"en": "Good morning! It's such a beautiful day.",
+"zh": "早安！今天真是美好的一天。"
+},
+{
+"start": null,
+"en": "Did you sleep well?",
+"zh": "你睡得好嗎？"
+},
+{
+"start": null,
+"en": "Perfectly. This view is amazing... but my stomach is growling.",
+"zh": "非常好。這個景色很棒……但我肚子在叫了。"
+},
+{
+"start": null,
+"en": "What time does the breakfast buffet start?",
+"zh": "早餐自助餐幾點開始？"
+},
+{
+"start": null,
+"en": "It starts at 7:00.",
+"zh": "七點開始。"
+},
+{
+"start": null,
+"en": "Quick! Let's get up and get changed.",
+"zh": "快！我們起來換衣服吧。"
+},
+{
+"start": null,
+"en": "Yeah, I heard the breakfast here is amazing.",
+"zh": "對，我聽說這裡的早餐很棒。"
+},
+{
+"start": null,
+"en": "We should definitely get there early!",
+"zh": "我們一定要早點去！"
+},
+{
+"start": null,
+"en": "(At the restaurant) Hello, table for two, please.",
+"zh": "（在餐廳）你好，兩位，謝謝。"
+},
+{
+"start": null,
+"en": "Certainly. Please follow me.",
+"zh": "好的，請跟我來。"
+},
+{
+"start": null,
+"en": "Wow, there are so many choices!",
+"zh": "哇，選擇好多！"
+},
+{
+"start": null,
+"en": "I'll start with scrambled eggs, bacon, and toast.",
+"zh": "我先拿炒蛋、培根和吐司。"
+},
+{
+"start": null,
+"en": "I'm getting some freshly squeezed juice first.",
+"zh": "我先拿一些現榨果汁。"
+},
+{
+"start": null,
+"en": "Oh look — black truffle omelets made to order.",
+"zh": "哇，你看！黑松露歐姆蛋，現點現做。"
+},
+{
+"start": null,
+"en": "I have to try one!",
+"zh": "我一定要來一個！"
+},
+{
+"start": null,
+"en": "And they have smoked salmon too!",
+"zh": "還有燻鮭魚！"
+},
+{
+"start": null,
+"en": "I'm definitely saving room for the soufflé pancakes!",
+"zh": "我一定要留肚子吃舒芙蕾鬆餅！"
+},
+{
+"start": null,
+"en": "Everything looks amazing.",
+"zh": "每樣看起來都很好吃。"
+},
+{
+"start": null,
+"en": "That was such a great breakfast.",
+"zh": "（吃完後）這頓早餐真的太棒了。"
+},
+{
+"start": null,
+"en": "I'm so full!",
+"zh": "我好飽！"
+},
+{
+"start": null,
+"en": "Ha, me too!",
+"zh": "哈，我也是！"
+},
+{
+"start": null,
+"en": "Hello, I'd like to check out.",
+"zh": "（在櫃檯）你好，我要退房。"
+},
+{
+"start": null,
+"en": "Hello. How was your stay in Room 1205?",
+"zh": "您好。您在 1205 號房住得還滿意嗎？"
+},
+{
+"start": null,
+"en": "It was excellent. The new room was very quiet.",
+"zh": "非常好。換的房間很安靜。"
+},
+{
+"start": null,
+"en": "I'm glad you enjoyed it.",
+"zh": "很高興您喜歡。"
+},
+{
+"start": null,
+"en": "Did you have anything from the mini-bar?",
+"zh": "有使用迷你吧的東西嗎？"
+},
+{
+"start": null,
+"en": "No, I didn't.",
+"zh": "沒有。"
+},
+{
+"start": null,
+"en": "Okay. Let me pull up your final bill.",
+"zh": "好的，我幫您調出最後的帳單。"
+},
+{
+"start": null,
+"en": "Everything looks good. Here is your receipt.",
+"zh": "都沒問題。這是您的收據。"
+},
+{
+"start": null,
+"en": "Can I leave my luggage here for a few hours?",
+"zh": "我可以把行李寄放在這裡幾個小時嗎？"
+},
+{
+"start": null,
+"en": "Of course. We can keep it in the storage room.",
+"zh": "當然可以，我們會幫您放在儲藏室。"
+},
+{
+"start": null,
+"en": "Thank you. I want to walk around the city before I leave.",
+"zh": "謝謝。我想在離開前去城市逛一逛。"
+},
+{
+"start": null,
+"en": "No problem. Here is your luggage tag.",
+"zh": "沒問題。這是您的行李牌。"
+},
+{
+"start": null,
+"en": "Thank you for everything. Have a great day!",
+"zh": "謝謝你們的一切。祝你有美好的一天！"
+},
+{
+"start": null,
+"en": "You're very welcome. Safe travels!",
+"zh": "不客氣。祝您旅途平安！"
+},
+{
+"start": null,
+"en": "Wow, I really enjoyed our stay!",
+"zh": "哇，我真的很享受這次住宿！"
+},
+{
+"start": null,
+"en": "Yeah, it's such a beautiful day today.",
+"zh": "對啊，今天天氣真好。"
+},
+{
+"start": null,
+"en": "Everything was perfect.",
+"zh": "一切都很完美。"
+},
+{
+"start": null,
+"en": "Let's go explore before we head home.",
+"zh": "回家前去逛逛吧。"
+},
+{
+"start": null,
+"en": "Yes! Let's go!",
+"zh": "好！走吧！"
+}
+],
+"words": {
+"air": [
+"ɛr",
+"名詞",
+"空氣；air conditioner：冷氣機",
+"",
+"air conditioner: a machine that keeps a room cool"
+],
+"all": [
+"ɔl",
+"代名詞",
+"全部、一切；that's all：就這樣",
+"",
+"everything; that's all: there is nothing more"
+],
+"am": [
+"ˌeɪ ˈɛm",
+"縮寫",
+"上午（a.m.）",
+"",
+"in the morning, before 12 noon"
+],
+"amazing": [
+"əˈmeɪzɪŋ",
+"形容詞",
+"很棒的、令人驚喜的",
+"",
+"very good, in a surprising way"
+],
+"an": [
+"æn",
+"冠詞",
+"一（個）（用在母音開頭的字前）",
+"",
+"used instead of \"a\" before a vowel sound"
+],
+"another": [
+"əˈnʌðɚ",
+"形容詞",
+"另一個",
+"",
+"one more, or a different one"
+],
+"anything": [
+"ˈɛniˌθɪŋ",
+"代名詞",
+"任何東西",
+"",
+"any thing at all; used in questions"
+],
+"around": [
+"əˈraʊnd",
+"副詞",
+"到處、四處",
+"",
+"in many different parts of a place"
+],
+"available": [
+"əˈveɪləbəl",
+"形容詞",
+"可用的、有空的",
+"",
+"free to be used or booked"
+],
+"away": [
+"əˈweɪ",
+"副詞",
+"離開；get away from：遠離",
+"",
+"to a different place; get away from: leave something behind"
+],
+"bacon": [
+"ˈbeɪkən",
+"名詞",
+"培根",
+"",
+"salty meat from a pig, often eaten fried at breakfast"
+],
+"balcony": [
+"ˈbælkəni",
+"名詞",
+"陽台",
+"",
+"a small area outside an upstairs room, with a wall or rail around it"
+],
+"bar": [
+"bɑr",
+"名詞",
+"吧檯；mini-bar：（房間的）迷你吧",
+"",
+"mini-bar: a small fridge in a hotel room with drinks and snacks you pay for"
+],
+"bathroom": [
+"ˈbæθˌrum",
+"名詞",
+"浴室",
+"",
+"a room with a toilet, sink, and shower or bath"
+],
+"beautiful": [
+"ˈbjutəfəl",
+"形容詞",
+"美麗的",
+"",
+"very pleasant to look at"
+],
+"bed": [
+"bɛd",
+"名詞",
+"床",
+"",
+"a piece of furniture for sleeping on"
+],
+"behind": [
+"bɪˈhaɪnd",
+"介系詞",
+"在……後面",
+"",
+"at the back of something"
+],
+"bigger": [
+"ˈbɪɡɚ",
+"形容詞",
+"更大的",
+"big 的比較級",
+"larger in size"
+],
+"bill": [
+"bɪl",
+"名詞",
+"帳單",
+"",
+"a piece of paper that shows how much you must pay"
+],
+"bit": [
+"bɪt",
+"名詞",
+"a bit：有一點",
+"",
+"a bit: a little; slightly"
+],
+"black": [
+"blæk",
+"形容詞",
+"黑色的",
+"",
+"the darkest colour, like the night sky"
+],
+"blanket": [
+"ˈblæŋkɪt",
+"名詞",
+"毯子",
+"",
+"a thick cover that keeps you warm in bed"
+],
+"breakfast": [
+"ˈbrɛkfəst",
+"名詞",
+"早餐",
+"",
+"the first meal of the day"
+],
+"bright": [
+"braɪt",
+"形容詞",
+"明亮的",
+"",
+"full of light"
+],
+"buffet": [
+"bəˈfeɪ",
+"名詞",
+"自助餐",
+"",
+"a meal where you serve yourself from many dishes on a table"
+],
+"but": [
+"bʌt",
+"連接詞",
+"但是",
+"",
+"used to add an idea that is different from the one before"
+],
+"call": [
+"kɔl",
+"動詞",
+"打電話給",
+"",
+"to telephone someone"
+],
+"card": [
+"kɑrd",
+"名詞",
+"卡片；key card：房卡；credit card：信用卡",
+"",
+"a small flat piece of plastic used to pay or open a door"
+],
+"certainly": [
+"ˈsɝtənli",
+"副詞",
+"當然（禮貌的回答）",
+"",
+"a polite way of saying \"yes, of course\""
+],
+"change": [
+"tʃeɪndʒ",
+"動詞",
+"更換",
+"",
+"to replace one thing with another"
+],
+"changed": [
+"tʃeɪndʒd",
+"形容詞",
+"get changed：換衣服",
+"change 的過去分詞",
+"get changed: put on different clothes"
+],
+"check": [
+"tʃɛk",
+"動詞",
+"查看；check-out：退房",
+"",
+"to look at something to find out about it; check-out: leaving a hotel and paying"
+],
+"choices": [
+"ˈtʃɔɪsɪz",
+"名詞",
+"選擇",
+"choice 的複數",
+"different things that you can choose from"
+],
+"city": [
+"ˈsɪti",
+"名詞",
+"城市",
+"",
+"a large town"
+],
+"clean": [
+"klin",
+"形容詞",
+"乾淨的",
+"",
+"not dirty"
+],
+"club": [
+"klʌb",
+"名詞",
+"club sandwich：總匯三明治",
+"",
+"club sandwich: a sandwich with three layers of bread and meat, egg, and salad"
+],
+"come": [
+"kʌm",
+"動詞",
+"來；come down：下來",
+"",
+"to move towards the person speaking; come down: go to a lower floor"
+],
+"comfy": [
+"ˈkʌmfi",
+"形容詞",
+"舒服的（口語）",
+"",
+"comfortable (informal)"
+],
+"conditioner": [
+"kənˈdɪʃənɚ",
+"名詞",
+"air conditioner：冷氣機",
+"",
+"air conditioner: a machine that keeps a room cool"
+],
+"could": [
+"kʊd",
+"助動詞",
+"可以（禮貌請求）；可能",
+"",
+"used to ask politely, or to say something is possible"
+],
+"course": [
+"kɔrs",
+"名詞",
+"of course：當然",
+"",
+"of course: certainly; yes"
+],
+"credit": [
+"ˈkrɛdɪt",
+"名詞",
+"credit card：信用卡",
+"",
+"credit card: a plastic card you use to buy now and pay later"
+],
+"definitely": [
+"ˈdɛfənɪtli",
+"副詞",
+"一定、肯定",
+"",
+"certainly; without any doubt"
+],
+"deluxe": [
+"dəˈlʌks",
+"形容詞",
+"豪華的",
+"",
+"of very high quality and more expensive than usual"
+],
+"deposit": [
+"dɪˈpɑzɪt",
+"名詞",
+"押金、訂金",
+"",
+"money you pay first, which you may get back later"
+],
+"didn't": [
+"ˈdɪdənt",
+"助動詞",
+"沒有（did not）",
+"",
+"did not"
+],
+"different": [
+"ˈdɪfərənt",
+"形容詞",
+"不同的",
+"",
+"not the same"
+],
+"does": [
+"dʌz",
+"助動詞",
+"（用於問句）",
+"do 的第三人稱單數",
+"used with \"he\", \"she\" or \"it\" to make questions"
+],
+"don't": [
+"doʊnt",
+"助動詞",
+"不（do not）",
+"",
+"do not"
+],
+"down": [
+"daʊn",
+"副詞",
+"往下、在下面",
+"",
+"towards or in a lower place"
+],
+"early": [
+"ˈɝli",
+"副詞",
+"早",
+"",
+"before the usual or expected time"
+],
+"eggs": [
+"ɛɡz",
+"名詞",
+"蛋",
+"egg 的複數",
+"oval things laid by chickens and eaten as food"
+],
+"elevator": [
+"ˈɛləˌveɪtɚ",
+"名詞",
+"電梯",
+"",
+"a machine that carries people up and down in a building"
+],
+"else": [
+"ɛls",
+"副詞",
+"其他的；anything else：還有別的嗎",
+"",
+"in addition; other"
+],
+"enjoyed": [
+"ɪnˈdʒɔɪd",
+"動詞",
+"享受、喜歡",
+"enjoy 的過去式",
+"liked something very much"
+],
+"entering": [
+"ˈɛntərɪŋ",
+"動詞",
+"進入",
+"enter 的 -ing 形",
+"going into a place"
+],
+"evening": [
+"ˈivnɪŋ",
+"名詞",
+"傍晚、晚上",
+"",
+"the part of the day between the afternoon and the night"
+],
+"everything": [
+"ˈɛvriˌθɪŋ",
+"代名詞",
+"一切、每樣東西",
+"",
+"all things"
+],
+"excellent": [
+"ˈɛksələnt",
+"形容詞",
+"非常好的",
+"",
+"extremely good"
+],
+"explore": [
+"ɪkˈsplɔr",
+"動詞",
+"探索、到處逛",
+"",
+"to walk around a place to learn about it"
+],
+"extra": [
+"ˈɛkstrə",
+"形容詞",
+"額外的",
+"",
+"more than the usual amount"
+],
+"feels": [
+"filz",
+"動詞",
+"感覺起來",
+"feel 的第三人稱單數",
+"seems a certain way when you touch it or experience it"
+],
+"final": [
+"ˈfaɪnəl",
+"形容詞",
+"最後的",
+"",
+"last; coming at the end"
+],
+"floor": [
+"flɔr",
+"名詞",
+"樓層",
+"",
+"all the rooms at one level of a building"
+],
+"follow": [
+"ˈfɑloʊ",
+"動詞",
+"跟著",
+"",
+"to go after someone"
+],
+"free": [
+"fri",
+"形容詞",
+"免費的",
+"",
+"costing no money"
+],
+"freshly": [
+"ˈfrɛʃli",
+"副詞",
+"新鮮地、剛（做好）",
+"",
+"very recently made or done"
+],
+"from": [
+"frʌm",
+"介系詞",
+"從",
+"",
+"used to show where something starts or comes from"
+],
+"front": [
+"frʌnt",
+"名詞",
+"前面；front desk：櫃檯",
+"",
+"front desk: the place in a hotel where guests check in and ask for help"
+],
+"full": [
+"fʊl",
+"形容詞",
+"完整的；吃飽的",
+"",
+"complete; or having eaten so much you can't eat more"
+],
+"funny": [
+"ˈfʌni",
+"形容詞",
+"有趣的、奇怪的",
+"",
+"strange or surprising"
+],
+"garage": [
+"ɡəˈrɑʒ",
+"名詞",
+"車庫；parking garage：停車場",
+"",
+"a building where cars are parked"
+],
+"get": [
+"ɡɛt",
+"動詞",
+"到達；起來；get up：起床",
+"",
+"to arrive; get up: leave your bed"
+],
+"getting": [
+"ˈɡɛtɪŋ",
+"動詞",
+"拿、去取",
+"get 的 -ing 形",
+"going to take or bring something"
+],
+"glad": [
+"ɡlæd",
+"形容詞",
+"高興的",
+"",
+"pleased and happy"
+],
+"go": [
+"ɡoʊ",
+"動詞",
+"去",
+"",
+"to move to another place"
+],
+"going": [
+"ˈɡoʊɪŋ",
+"動詞",
+"be going to：打算、將要",
+"go 的 -ing 形",
+"be going to: used to talk about a plan"
+],
+"great": [
+"ɡreɪt",
+"形容詞",
+"很棒的",
+"",
+"very good"
+],
+"growling": [
+"ˈɡraʊlɪŋ",
+"動詞",
+"（肚子）咕嚕叫",
+"growl 的 -ing 形",
+"making a low noise, as a hungry stomach does"
+],
+"ha": [
+"hɑ",
+"感嘆詞",
+"哈",
+"",
+"a sound you make when you laugh"
+],
+"has": [
+"hæz",
+"動詞",
+"有",
+"have 的第三人稱單數",
+"owns or includes something"
+],
+"head": [
+"hɛd",
+"動詞",
+"前往；head home：回家",
+"",
+"to go in a certain direction"
+],
+"heard": [
+"hɝd",
+"動詞",
+"聽說",
+"hear 的過去式",
+"was told something by other people"
+],
+"hello": [
+"həˈloʊ",
+"感嘆詞",
+"你好",
+"",
+"a word you say when you meet someone or answer the phone"
+],
+"here": [
+"hɪr",
+"副詞",
+"這裡；Here you go：給你",
+"",
+"in this place; Here you go: said when you give something to someone"
+],
+"higher": [
+"ˈhaɪɚ",
+"形容詞",
+"更高的",
+"high 的比較級",
+"further above the ground"
+],
+"hmm": [
+"hm",
+"感嘆詞",
+"嗯（思考時）",
+"",
+"a sound you make when you are thinking or not sure"
+],
+"home": [
+"hoʊm",
+"名詞",
+"家",
+"",
+"the place where you live"
+],
+"hot": [
+"hɑt",
+"形容詞",
+"熱的",
+"",
+"having a high temperature"
+],
+"hotel": [
+"hoʊˈtɛl",
+"名詞",
+"飯店",
+"",
+"a building where people pay to sleep and eat"
+],
+"hours": [
+"aʊrz",
+"名詞",
+"小時",
+"hour 的複數",
+"periods of sixty minutes"
+],
+"housekeeping": [
+"ˈhaʊsˌkipɪŋ",
+"名詞",
+"房務部",
+"",
+"the hotel staff who clean the rooms"
+],
+"how": [
+"haʊ",
+"副詞",
+"如何；多少",
+"",
+"in what way; how many / how much: asking about number or price"
+],
+"i": [
+"aɪ",
+"代名詞",
+"我",
+"",
+"the person who is speaking"
+],
+"i'd": [
+"aɪd",
+"縮寫",
+"我想要（I would）",
+"",
+"I would; I'd like: I want (polite)"
+],
+"i'll": [
+"aɪl",
+"縮寫",
+"我將會（I will）",
+"",
+"I will"
+],
+"i'm": [
+"aɪm",
+"縮寫",
+"我是（I am）",
+"",
+"I am"
+],
+"if": [
+"ɪf",
+"連接詞",
+"是否；如果",
+"",
+"whether; used to ask if something is true"
+],
+"in": [
+"ɪn",
+"介系詞",
+"在……裡面",
+"",
+"inside a place or a period of time"
+],
+"include": [
+"ɪnˈklud",
+"動詞",
+"包含",
+"",
+"to have something as one part of the whole"
+],
+"includes": [
+"ɪnˈkludz",
+"動詞",
+"包含",
+"include 的第三人稱單數",
+"has something as one part of the whole"
+],
+"it's": [
+"ɪts",
+"縮寫",
+"它是（it is）",
+"",
+"it is"
+],
+"juice": [
+"dʒus",
+"名詞",
+"果汁",
+"",
+"the liquid from fruit, used as a drink"
+],
+"just": [
+"dʒʌst",
+"副詞",
+"只是；剛好",
+"",
+"only; simply"
+],
+"keep": [
+"kip",
+"動詞",
+"保管、存放",
+"",
+"to look after something for someone"
+],
+"key": [
+"ki",
+"名詞",
+"鑰匙；key card：房卡",
+"",
+"a thing used to open a door"
+],
+"king": [
+"kɪŋ",
+"名詞",
+"國王；king-size bed：特大雙人床",
+"",
+"king-size bed: a very large bed for two people"
+],
+"leave": [
+"liv",
+"動詞",
+"離開；寄放",
+"",
+"to go away from a place; to put something somewhere and go away"
+],
+"let": [
+"lɛt",
+"動詞",
+"讓；Let me...：讓我來……",
+"",
+"to allow; Let me: I will (offering to do something)"
+],
+"let's": [
+"lɛts",
+"縮寫",
+"我們（一起）……吧（let us）",
+"",
+"let us; used to suggest doing something together"
+],
+"like": [
+"laɪk",
+"動詞",
+"想要；would like：想要",
+"",
+"would like: want (polite); also: similar to"
+],
+"look": [
+"lʊk",
+"動詞",
+"看；看起來",
+"",
+"to turn your eyes to see; to seem"
+],
+"loud": [
+"laʊd",
+"形容詞",
+"大聲的",
+"",
+"making a lot of noise"
+],
+"luggage": [
+"ˈlʌɡɪdʒ",
+"名詞",
+"行李",
+"",
+"the bags you take when you travel"
+],
+"made": [
+"meɪd",
+"動詞",
+"做",
+"make 的過去分詞",
+"made to order: cooked just for you when you ask"
+],
+"making": [
+"ˈmeɪkɪŋ",
+"動詞",
+"發出（聲音）",
+"make 的 -ing 形",
+"causing something, such as a noise"
+],
+"me": [
+"mi",
+"代名詞",
+"我（受格）",
+"",
+"the person who is speaking"
+],
+"mini": [
+"ˈmɪni",
+"形容詞",
+"迷你的；mini-bar：迷你吧",
+"",
+"very small"
+],
+"move": [
+"muv",
+"動詞",
+"搬、換到",
+"",
+"to go to a different place"
+],
+"much": [
+"mʌtʃ",
+"副詞",
+"很多；much better：好很多",
+"",
+"a lot; how much: what price"
+],
+"my": [
+"maɪ",
+"代名詞",
+"我的",
+"",
+"belonging to me"
+],
+"new": [
+"nu",
+"形容詞",
+"新的",
+"",
+"different from before; recently made"
+],
+"nice": [
+"naɪs",
+"形容詞",
+"好的、不錯的",
+"",
+"pleasant; good"
+],
+"noise": [
+"nɔɪz",
+"名詞",
+"噪音",
+"",
+"an unpleasant or loud sound"
+],
+"noisy": [
+"ˈnɔɪzi",
+"形容詞",
+"吵鬧的",
+"",
+"full of loud sounds"
+],
+"non": [
+"nɑn",
+"字首",
+"非、不；non-smoking：禁菸",
+"",
+"non-smoking: where people are not allowed to smoke"
+],
+"oh": [
+"oʊ",
+"感嘆詞",
+"喔",
+"",
+"a sound you make when you are surprised"
+],
+"okay": [
+"ˌoʊˈkeɪ",
+"感嘆詞",
+"好的",
+"",
+"yes; all right"
+],
+"omelets": [
+"ˈɑmləts",
+"名詞",
+"歐姆蛋",
+"omelet 的複數",
+"eggs mixed and fried, often with cheese or vegetables inside"
+],
+"on": [
+"ɑn",
+"介系詞",
+"在……上",
+"",
+"touching or at a place; on the phone: talking by telephone"
+],
+"one": [
+"wʌn",
+"數詞",
+"一；一個",
+"",
+"the number 1; a single thing"
+],
+"orange": [
+"ˈɔrɪndʒ",
+"名詞",
+"柳橙",
+"",
+"a round, sweet fruit with a thick skin"
+],
+"order": [
+"ˈɔrdɚ",
+"動詞",
+"點（餐）；made to order：現點現做",
+"",
+"to ask for food or drink in a restaurant or hotel"
+],
+"our": [
+"aʊr",
+"代名詞",
+"我們的",
+"",
+"belonging to us"
+],
+"out": [
+"aʊt",
+"副詞",
+"在外面",
+"",
+"outside; not in a room"
+],
+"pancakes": [
+"ˈpænˌkeɪks",
+"名詞",
+"鬆餅",
+"pancake 的複數",
+"thin, round, soft cakes cooked in a pan"
+],
+"parking": [
+"ˈpɑrkɪŋ",
+"名詞",
+"停車；停車位",
+"",
+"space for leaving your car"
+],
+"passport": [
+"ˈpæsˌpɔrt",
+"名詞",
+"護照",
+"",
+"an official document you need to travel to other countries"
+],
+"patience": [
+"ˈpeɪʃəns",
+"名詞",
+"耐心",
+"",
+"the ability to wait calmly"
+],
+"pay": [
+"peɪ",
+"動詞",
+"付錢",
+"",
+"to give money for something"
+],
+"peaceful": [
+"ˈpisfəl",
+"形容詞",
+"平靜的",
+"",
+"quiet and calm"
+],
+"per": [
+"pɝ",
+"介系詞",
+"每",
+"",
+"for each"
+],
+"perfect": [
+"ˈpɝfɪkt",
+"形容詞",
+"完美的",
+"",
+"so good that it could not be better"
+],
+"perfectly": [
+"ˈpɝfɪktli",
+"副詞",
+"非常好地、完美地",
+"",
+"in a perfect way; very well"
+],
+"phone": [
+"foʊn",
+"名詞",
+"電話",
+"",
+"a telephone"
+],
+"picking": [
+"ˈpɪkɪŋ",
+"動詞",
+"pick up：拿起",
+"pick 的 -ing 形",
+"pick up the phone: answer or use the telephone"
+],
+"please": [
+"pliz",
+"副詞",
+"請",
+"",
+"a polite word used when you ask for something"
+],
+"plenty": [
+"ˈplɛnti",
+"代名詞",
+"plenty of：很多",
+"",
+"plenty of: a lot of; more than enough"
+],
+"price": [
+"praɪs",
+"名詞",
+"價格",
+"",
+"the amount of money you pay for something"
+],
+"private": [
+"ˈpraɪvət",
+"形容詞",
+"私人的",
+"",
+"only for one person or group, not shared"
+],
+"problem": [
+"ˈprɑbləm",
+"名詞",
+"問題；No problem：沒問題",
+"",
+"No problem: it's easy and I'm happy to help"
+],
+"pull": [
+"pʊl",
+"動詞",
+"pull up：調出（資料）",
+"",
+"pull up: show information on a computer screen"
+],
+"queen": [
+"kwin",
+"名詞",
+"皇后；queen bed：大雙人床",
+"",
+"Queen: a large bed for two people, smaller than a King"
+],
+"quick": [
+"kwɪk",
+"形容詞",
+"快！",
+"",
+"fast; Quick!: hurry!"
+],
+"quiet": [
+"ˈkwaɪət",
+"形容詞",
+"安靜的",
+"",
+"making very little noise"
+],
+"really": [
+"ˈriəli",
+"副詞",
+"真的",
+"",
+"very much; truly"
+],
+"receipt": [
+"rɪˈsit",
+"名詞",
+"收據",
+"",
+"a piece of paper that shows you have paid"
+],
+"recharge": [
+"riˈtʃɑrdʒ",
+"動詞",
+"重新充電、恢復精神",
+"",
+"to rest so that you have energy again"
+],
+"relaxing": [
+"rɪˈlæksɪŋ",
+"形容詞",
+"令人放鬆的",
+"",
+"helping you feel calm and rested"
+],
+"reservation": [
+"ˌrɛzɚˈveɪʃən",
+"名詞",
+"預約、訂房",
+"",
+"an arrangement to keep a room or table for you"
+],
+"restaurant": [
+"ˈrɛstəˌrɑnt",
+"名詞",
+"餐廳",
+"",
+"a place where you buy and eat a meal"
+],
+"right": [
+"raɪt",
+"副詞",
+"就（在）；right down：馬上下去",
+"",
+"exactly; immediately"
+],
+"room": [
+"rum",
+"名詞",
+"房間；空間（saving room：留肚子）",
+"",
+"a part of a building with its own walls; also: space"
+],
+"rooms": [
+"rumz",
+"名詞",
+"房間",
+"room 的複數",
+"parts of a building where people stay"
+],
+"rushed": [
+"rʌʃt",
+"形容詞",
+"匆忙的",
+"",
+"done too quickly, with no time to relax"
+],
+"safe": [
+"seɪf",
+"形容詞",
+"平安的；Safe travels：旅途平安",
+"",
+"not in danger; Safe travels: have a safe trip"
+],
+"salmon": [
+"ˈsæmən",
+"名詞",
+"鮭魚",
+"",
+"a large fish with pink meat"
+],
+"sandwich": [
+"ˈsænwɪtʃ",
+"名詞",
+"三明治",
+"",
+"two pieces of bread with food between them"
+],
+"saving": [
+"ˈseɪvɪŋ",
+"動詞",
+"保留；save room：留肚子",
+"save 的 -ing 形",
+"keeping something for later; save room for: not eat too much so you can eat something later"
+],
+"scrambled": [
+"ˈskræmbəld",
+"形容詞",
+"炒的；scrambled eggs：炒蛋",
+"",
+"scrambled eggs: eggs mixed together and cooked in a pan"
+],
+"see": [
+"si",
+"動詞",
+"看；看看、確認",
+"",
+"to look at; to find out"
+],
+"send": [
+"sɛnd",
+"動詞",
+"派（人）去",
+"",
+"to make someone go somewhere"
+],
+"service": [
+"ˈsɝvɪs",
+"名詞",
+"服務；room service：客房服務",
+"",
+"room service: a hotel service that brings food to your room"
+],
+"should": [
+"ʃʊd",
+"助動詞",
+"應該",
+"",
+"used to say what is the right thing to do"
+],
+"shower": [
+"ˈʃaʊɚ",
+"名詞",
+"淋浴",
+"",
+"washing your body standing under running water"
+],
+"size": [
+"saɪz",
+"名詞",
+"尺寸；king-size：特大號",
+"",
+"how big something is"
+],
+"sleep": [
+"slip",
+"動詞",
+"睡覺",
+"",
+"to rest with your eyes closed at night"
+],
+"slows": [
+"sloʊz",
+"動詞",
+"slow down：慢下來",
+"slow 的第三人稱單數",
+"slow down: becomes slower or calmer"
+],
+"small": [
+"smɔl",
+"形容詞",
+"小的",
+"",
+"not big"
+],
+"smell": [
+"smɛl",
+"名詞",
+"氣味",
+"",
+"something you notice with your nose"
+],
+"smells": [
+"smɛlz",
+"動詞",
+"聞起來",
+"smell 的第三人稱單數",
+"has a certain smell"
+],
+"smoke": [
+"smoʊk",
+"名詞",
+"煙；菸味",
+"",
+"the grey gas that comes from something burning, such as a cigarette"
+],
+"smoked": [
+"smoʊkt",
+"形容詞",
+"煙燻的",
+"",
+"(food) kept and flavoured with smoke"
+],
+"smoking": [
+"ˈsmoʊkɪŋ",
+"名詞",
+"吸菸；non-smoking：禁菸",
+"",
+"using cigarettes"
+],
+"sniffing": [
+"ˈsnɪfɪŋ",
+"動詞",
+"嗅、用鼻子聞",
+"sniff 的 -ing 形",
+"breathing in through your nose to smell something"
+],
+"soap": [
+"soʊp",
+"名詞",
+"肥皂",
+"",
+"something you use with water to wash"
+],
+"soft": [
+"sɔft",
+"形容詞",
+"軟的",
+"",
+"not hard; nice to touch or lie on"
+],
+"someone": [
+"ˈsʌmˌwʌn",
+"代名詞",
+"某人",
+"",
+"a person, but not a specific one"
+],
+"sorry": [
+"ˈsɑri",
+"形容詞",
+"抱歉的",
+"",
+"feeling bad about something that happened"
+],
+"soufflé": [
+"suˈfleɪ",
+"名詞",
+"舒芙蕾",
+"",
+"a very light, soft dish made with eggs; soufflé pancakes are thick and fluffy"
+],
+"squeezed": [
+"skwizd",
+"形容詞",
+"榨的；freshly squeezed：現榨的",
+"squeeze 的過去分詞",
+"pressed hard to get the juice out"
+],
+"standard": [
+"ˈstændɚd",
+"形容詞",
+"標準的",
+"",
+"normal; not special"
+],
+"start": [
+"stɑrt",
+"動詞",
+"開始；start with：先從……開始",
+"",
+"to begin"
+],
+"starts": [
+"stɑrts",
+"動詞",
+"開始",
+"start 的第三人稱單數",
+"begins"
+],
+"stay": [
+"steɪ",
+"名詞／動詞",
+"住宿；停留",
+"",
+"a time spent in a place; to remain in a place"
+],
+"stomach": [
+"ˈstʌmək",
+"名詞",
+"肚子、胃",
+"",
+"the part of your body where food goes after you eat"
+],
+"storage": [
+"ˈstɔrɪdʒ",
+"名詞",
+"儲存；storage room：儲藏室",
+"",
+"a place where things are kept"
+],
+"street": [
+"strit",
+"名詞",
+"街道",
+"",
+"a road in a town or city"
+],
+"strong": [
+"strɔŋ",
+"形容詞",
+"強烈的",
+"",
+"(a smell) very easy to notice"
+],
+"such": [
+"sʌtʃ",
+"形容詞",
+"如此的",
+"",
+"used to make a word stronger: such a beautiful day"
+],
+"sure": [
+"ʃʊr",
+"副詞",
+"當然",
+"",
+"yes; of course"
+],
+"table": [
+"ˈteɪbəl",
+"名詞",
+"桌子；table for two：兩位",
+"",
+"a table at a restaurant; table for two: seats for two people"
+],
+"tag": [
+"tæɡ",
+"名詞",
+"標籤；luggage tag：行李牌",
+"",
+"a small piece of paper with information, fixed to something"
+],
+"take": [
+"teɪk",
+"動詞",
+"選擇；洗（澡）",
+"",
+"to choose (I'll take...); take a shower: wash in a shower"
+],
+"than": [
+"ðæn",
+"連接詞",
+"比",
+"",
+"used to compare two things"
+],
+"thank": [
+"θæŋk",
+"動詞",
+"感謝；thank you：謝謝",
+"",
+"to tell someone you are grateful"
+],
+"thanks": [
+"θæŋks",
+"感嘆詞",
+"謝謝",
+"",
+"thank you (informal)"
+],
+"that's": [
+"ðæts",
+"縮寫",
+"那是（that is）",
+"",
+"that is"
+],
+"they": [
+"ðeɪ",
+"代名詞",
+"他們",
+"",
+"the people already mentioned"
+],
+"this": [
+"ðɪs",
+"代名詞",
+"這個",
+"",
+"the thing near you or being talked about"
+],
+"tiny": [
+"ˈtaɪni",
+"形容詞",
+"很小的",
+"",
+"very small"
+],
+"toast": [
+"toʊst",
+"名詞",
+"吐司",
+"",
+"bread that has been heated until brown"
+],
+"today": [
+"təˈdeɪ",
+"副詞",
+"今天",
+"",
+"on this day"
+],
+"tomorrow": [
+"təˈmɑroʊ",
+"副詞",
+"明天",
+"",
+"on the day after today"
+],
+"tonight": [
+"təˈnaɪt",
+"副詞",
+"今晚",
+"",
+"on the evening or night of today"
+],
+"towels": [
+"ˈtaʊəlz",
+"名詞",
+"毛巾",
+"towel 的複數",
+"pieces of cloth for drying your body"
+],
+"traffic": [
+"ˈtræfɪk",
+"名詞",
+"交通、車流",
+"",
+"cars and other vehicles on the road"
+],
+"travel": [
+"ˈtrævəl",
+"動詞",
+"旅行",
+"",
+"to go to other places, often far away"
+],
+"travels": [
+"ˈtrævəlz",
+"名詞",
+"旅程；Safe travels：旅途平安",
+"travel 的複數",
+"journeys; Safe travels: have a safe trip"
+],
+"truffle": [
+"ˈtrʌfəl",
+"名詞",
+"松露",
+"",
+"a rare and expensive mushroom that grows underground"
+],
+"two": [
+"tu",
+"數詞",
+"二",
+"",
+"the number 2"
+],
+"up": [
+"ʌp",
+"副詞",
+"往上、在上面",
+"",
+"towards or in a higher place"
+],
+"upgrade": [
+"ˈʌpˌɡreɪd",
+"名詞",
+"升級",
+"",
+"a change to something better, often for more money"
+],
+"very": [
+"ˈvɛri",
+"副詞",
+"非常",
+"",
+"to a great degree"
+],
+"view": [
+"vju",
+"名詞",
+"景色",
+"",
+"what you can see from a place"
+],
+"wait": [
+"weɪt",
+"動詞",
+"等一下",
+"",
+"to stay until something happens; Wait!: stop for a moment"
+],
+"want": [
+"wɑnt",
+"動詞",
+"想要",
+"",
+"to wish to have or do something"
+],
+"welcome": [
+"ˈwɛlkəm",
+"形容詞",
+"You're welcome：不客氣",
+"",
+"You're welcome: a polite reply when someone thanks you"
+],
+"whole": [
+"hoʊl",
+"形容詞",
+"整個的",
+"",
+"all of something"
+],
+"will": [
+"wɪl",
+"助動詞",
+"將會",
+"",
+"used to talk about the future"
+],
+"window": [
+"ˈwɪndoʊ",
+"名詞",
+"窗戶",
+"",
+"an opening in a wall with glass, to let in light"
+],
+"would": [
+"wʊd",
+"助動詞",
+"會；would like：想要",
+"",
+"used to ask or offer politely"
+],
+"wow": [
+"waʊ",
+"感嘆詞",
+"哇",
+"",
+"a word you say when you are surprised or impressed"
+],
+"yeah": [
+"jɛə",
+"感嘆詞",
+"對啊、是啊",
+"",
+"yes (informal)"
+],
+"yes": [
+"jɛs",
+"感嘆詞",
+"是的",
+"",
+"a word used to agree or say something is true"
+],
+"you're": [
+"jʊr",
+"縮寫",
+"你是（you are）",
+"",
+"you are"
+]
+}
+}
