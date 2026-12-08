@@ -205,6 +205,10 @@ section.view { display: flex; flex-direction: column; gap: 20px; }
 .yt-row input { flex: 1; min-width: 0; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
 .file-alt { grid-column: 1 / -1; font-size: .8rem; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
 .file-alt input { font-size: .8rem; max-width: 100%; }
+.sub-status { grid-column: 1 / -1; border-radius: 10px; padding: 12px 14px; background: var(--accent-soft); color: var(--ink); line-height: 1.7; font-size: .9rem; display: flex; flex-direction: column; gap: 8px; }
+.sub-status.warn { background: var(--zh-bg); }
+.sub-status ol { margin: 0; padding-left: 1.3em; }
+.sub-status a { color: var(--accent); font-weight: 700; }
 .saved-list { display: flex; flex-wrap: wrap; gap: 8px; }
 .saved-item { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; max-width: 100%; }
 .saved-item button { border: none; background: var(--paper); color: var(--ink); padding: 6px 12px; font-size: .85rem; }
@@ -312,6 +316,7 @@ section.view { display: flex; flex-direction: column; gap: 20px; }
         </div>
       </div>
       <div id="saved-videos"></div>
+      <div id="sub-library"></div>
       <div class="pick-grid">
         <div class="pick">
           <span class="pick-step">1</span>
@@ -331,7 +336,7 @@ section.view { display: flex; flex-direction: column; gap: 20px; }
         </label>
       </div>
       <details class="paste-box">
-        <summary>沒有字幕檔？也可以直接貼上字幕文字</summary>
+        <summary>沒有字幕檔？也可以直接貼上字幕文字（支援 .srt、.vtt，或 YouTube「顯示轉錄稿」複製下來的文字）</summary>
         <textarea id="sub-text" rows="6" placeholder="1&#10;00:00:01,000 --> 00:00:04,000&#10;Hello and welcome to today's lesson.&#10;&#10;2&#10;00:00:04,500 --> 00:00:08,000&#10;Let's talk about healthy habits."></textarea>
         <div class="row"><button class="btn-line" id="sub-apply">套用這段字幕</button></div>
       </details>
@@ -940,6 +945,21 @@ function parseSubs(text) {
     if (start !== null && txt) cues.push({ start, end: end !== null ? end : start + 3, text: txt });
   }
   if (cues.length) { vid.hasTime = true; return cues; }
+  // YouTube "Show transcript" copy: a time line ("0:05" or "1:02:03"), then the text
+  const tl = text.replace(/\r/g, "").split("\n").map(l => l.trim()).filter(Boolean);
+  const timeRe = /^(\d{1,2}:)?\d{1,2}:\d{2}$/;
+  const inlineRe = /^((?:\d{1,2}:)?\d{1,2}:\d{2})\s+(.+)$/;
+  const tc = [];
+  for (let k = 0; k < tl.length; k++) {
+    let m;
+    if (timeRe.test(tl[k]) && tl[k + 1] && !timeRe.test(tl[k + 1])) { tc.push({ start: parseTime(tl[k]), text: clean(tl[k + 1]) }); k++; }
+    else if ((m = tl[k].match(inlineRe))) tc.push({ start: parseTime(m[1]), text: clean(m[2]) });
+    else if (tc.length && !/秒鐘|分鐘|seconds?$|minutes?$/.test(tl[k])) tc[tc.length - 1].text += " " + clean(tl[k]);
+  }
+  if (tc.length >= 2) {
+    tc.forEach((c, k) => { c.end = tc[k + 1] ? tc[k + 1].start : c.start + 4; });
+    vid.hasTime = true; return tc;
+  }
   // plain text: one line per cue, no timing
   vid.hasTime = false;
   return text.replace(/\r/g, "").split("\n").map(clean).filter(Boolean).map(t => ({ start: null, end: null, text: t }));
@@ -953,7 +973,7 @@ function applySubs(text) { vid.subsText = text; setCues(parseSubs(text)); saveLe
 function setCues(cues) {
   vid.cues = cues; vid.cur = -1;
   $("#cues").innerHTML = cues.map((c, i) => `<li class="cue" data-cue="${i}"><time>${fmt(c.start)}</time><span>${esc(c.text)}</span></li>`).join("");
-  $("#sub-name").textContent = cues.length ? `已載入 ${cues.length} 句字幕${vid.hasTime ? "" : "（沒有時間碼，無法同步）"}` : "沒有讀到字幕，請確認是 .srt 或 .vtt 格式";
+  $("#sub-name").textContent = cues.length ? `已載入 ${cues.length} 句字幕${vid.hasTime ? "" : "（沒有時間碼，無法同步）"}` : (vid.subsText ? "沒有讀到字幕，請確認是 .srt、.vtt 或 YouTube 轉錄稿的文字" : "尚未選擇");
   renderNowLine(); renderVCard(); updateVideoMain();
 }
 function updateVideoMain() { $("#video-main").hidden = !(vid.url || vid.ytId || vid.cues.length); }
@@ -1009,6 +1029,45 @@ function ytIdFrom(s) {
   if (m) return m[1];
   return /^[\w-]{11}$/.test(s) ? s : null;
 }
+// subtitles fetched by the "抓取 YouTube 字幕" GitHub workflow live in subs/<id>.vtt
+const FETCH_PAGE = "https://github.com/m11248015-crypto/english-reader/actions/workflows/fetch-subs.yml";
+async function openYouTubeWithSubs(id) {
+  setCues([]); vid.subsText = ""; $("#sub-text").value = "";
+  loadYouTube(id);
+  const box = ensureStatus();
+  box.className = "sub-status"; box.textContent = "正在找這部影片的字幕…";
+  let text = null;
+  try { const r = await fetch("subs/" + id + ".vtt?t=" + Date.now()); if (r.ok) text = await r.text(); } catch (e) {}
+  if (vid.ytId !== id) return;
+  if (text) {
+    vid.subsText = text; setCues(parseSubs(text));
+    box.innerHTML = `已自動載入字幕（${vid.cues.length} 句）。點右邊任一句就能開始。`;
+    return;
+  }
+  const saved = getSaved().find(x => x.id === id);
+  if (saved) { applySubs(saved.subs); $("#sub-text").value = saved.subs; box.textContent = "已載入你之前貼過的字幕。"; return; }
+  box.className = "sub-status warn";
+  box.innerHTML = `這部影片還沒有字幕。請用下面任一種方法：
+    <ol>
+      <li><b>自動抓字幕（約 1 分鐘）</b>：<button class="btn-line" id="copy-url">複製影片網址</button>，打開 <a href="${FETCH_PAGE}" target="_blank" rel="noopener">抓取 YouTube 字幕 ↗</a>，按右邊的 <b>Run workflow</b>，把網址貼進去，再按綠色的 <b>Run workflow</b>。等它出現綠色勾勾後，回來按 <button class="btn-line" id="sub-recheck">重新檢查字幕</button>。</li>
+      <li><b>從 YouTube 複製</b>：在 YouTube 影片說明欄最下面按「顯示轉錄稿」，把整段文字選起來複製，貼到下方「沒有字幕檔？也可以直接貼上字幕文字」裡。</li>
+    </ol>`;
+}
+function ensureStatus() {
+  let b = document.getElementById("sub-status");
+  if (!b) { b = document.createElement("div"); b.id = "sub-status"; document.querySelector("#video-setup .pick-grid").after(b); }
+  return b;
+}
+async function renderLibrary() {
+  const el = $("#sub-library");
+  try {
+    const r = await fetch("subs/index.json?t=" + Date.now()); if (!r.ok) return;
+    const list = await r.json();
+    el.innerHTML = list.length ? `<div class="label">字幕庫（已有字幕，點一下直接開始）</div><div class="saved-list">${list.map(x =>
+      `<span class="saved-item"><button data-lib-vid="${esc(x.id)}" title="${esc(x.title)}">▶ ${esc(x.title)}</button></span>`).join("")}</div>` : "";
+  } catch (e) {}
+}
+
 function loadYouTube(id) {
   P.pause();
   P.mode = "yt"; vid.ytId = id;
@@ -1109,7 +1168,15 @@ function handleVideoClick(t) {
   if (t.id === "yt-load") {
     const id = ytIdFrom($("#yt-url").value);
     if (!id) { $("#video-name").textContent = "看不懂這個網址，請貼上 YouTube 影片的完整網址"; return true; }
-    loadYouTube(id); if (vid.subsText) saveLesson(); return true;
+    openYouTubeWithSubs(id); return true;
+  }
+  if (t.dataset.libVid) { openYouTubeWithSubs(t.dataset.libVid); return true; }
+  if (t.id === "sub-recheck") { if (vid.ytId) openYouTubeWithSubs(vid.ytId); return true; }
+  if (t.id === "copy-url") {
+    const u = "https://www.youtube.com/watch?v=" + vid.ytId;
+    const done = () => { t.textContent = "已複製"; };
+    try { navigator.clipboard.writeText(u).then(done, () => {}); } catch (e) {}
+    return true;
   }
   if (t.dataset.openVid) {
     const x = getSaved().find(v => v.id === t.dataset.openVid); if (!x) return true;
@@ -1142,7 +1209,7 @@ function showView() {
   if (v === "words") renderWords();
   if (v === "quiz") renderQuizStart();
   if (v !== "video") P.pause();
-  if (v === "video") { renderNowLine(); renderVCard(); renderSaved(); }
+  if (v === "video") { renderNowLine(); renderVCard(); renderSaved(); renderLibrary(); }
 }
 window.addEventListener("hashchange", showView);
 const state = { article: 0, rate: 0.95, showAll: false, sel: null };
